@@ -33,9 +33,14 @@
   .note { font-size:14px; color:var(--muted); margin-top:14px; }
   .flow { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
   .flow .card h2 { color:var(--accent); }
-  ul.rows { list-style:none; padding:0; margin:0; }
-  ul.rows li { background:#fff; border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:10px; padding:9px 14px; margin:0 0 8px; font-size:16px; line-height:1.38; }
-  ul.rows .lab { font-weight:700; color:var(--accent); }
+  ul.rows { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:12px 16px; }
+  ul.rows.one { grid-template-columns:1fr; }
+  ul.rows li { display:block; background:#fff; border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:10px; padding:11px 16px; margin:0; }
+  ul.rows li:last-child:nth-child(odd) { grid-column:1 / -1; }
+  ul.rows .rl { display:block; font-size:16.5px; font-weight:700; color:var(--ink); margin-bottom:5px; }
+  ul.rows .rv { display:block; font-size:15px; line-height:1.38; color:var(--ink2); }
+  ul.rows .pr { display:block; margin-bottom:3px; }
+  ul.rows .lab { font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); }
 </style>
 </head>
 <body>
@@ -45,7 +50,8 @@
   <p class="kicker">Wispr voice-first hackathon · Round 2 · Theme: Healthcare access</p>
   <h1>Wiser: buy health insurance by talking, not by filling a form.</h1>
   <p>The customer speaks in Hindi, English or both. A tele-sales agent is guided live on what to say. The insurance application fills itself from the conversation.</p>
-  <p style="margin-top:26px">Team NautAI · Code: github.com/Keshav-cs/hackathon · Runs with <b style="color:#fff">docker compose up</b>, no keys needed</p>
+  <p style="font-size:19px;color:#c9d1e0">Extends our Round 1 idea, a voice-first copilot for India's contact centres. This round builds its first end-to-end flow: a health-insurance application completed by speaking.</p>
+  <p style="margin-top:20px">Team NautAI · Code: github.com/Keshav-cs/hackathon · Runs with <b style="color:#fff">docker compose up</b>, no keys needed</p>
   <div class="foot"><span>Wiser by NautAI</span><span>Suraksha Health in the demo is a fictional insurer; all demo data is invented.</span></div>
 </section>
 
@@ -92,11 +98,11 @@
   <p class="kicker">03 · Voice-first</p>
   <h1>What used to be typed or tapped is now spoken</h1>
   <ul class="rows">
-<li><b>Customer applies for health cover</b>. <span class="lab">Today (typing, tapping):</span> Long online form in English; many drop off. <span class="lab">With Wiser (speaking):</span> Talks on a call in Hindi or Hinglish.</li>
-<li><b>Agent fills the application</b>. <span class="lab">Today (typing, tapping):</span> Types while listening; fields missed. <span class="lab">With Wiser (speaking):</span> Fields fill from the conversation, with the quote that filled each one; agent approves.</li>
-<li><b>Agent checks a policy rule mid-call</b>. <span class="lab">Today (typing, tapping):</span> Searches a PDF or asks a supervisor; customer waits. <span class="lab">With Wiser (speaking):</span> Asks the knowledge base by voice; answer arrives with its source section and a verified quote.</li>
-<li><b>Mandatory disclosures</b>. <span class="lab">Today (typing, tapping):</span> Read from a script; checked later on 2–3% of calls. <span class="lab">With Wiser (speaking):</span> Ticked live as they are said; alert on a wrong promise.</li>
-<li><b>Wrap-up and disposition</b>. <span class="lab">Today (typing, tapping):</span> Typed after every call. <span class="lab">With Wiser (speaking):</span> Drafted from the call; agent reviews and saves.</li>
+<li><span class="rl">Customer applies for health cover</span><span class="rv"><span class="pr"><span class="lab">Today:</span> <span class="tx">Long online form in English; many drop off.</span></span><span class="pr"><span class="lab">With Wiser:</span> <span class="tx">Talks on a call in Hindi, English or Hinglish.</span></span></span></li>
+<li><span class="rl">Agent fills the application</span><span class="rv"><span class="pr"><span class="lab">Today:</span> <span class="tx">Types while listening; fields get missed.</span></span><span class="pr"><span class="lab">With Wiser:</span> <span class="tx">Fields fill from the conversation, each with the line that filled it; the agent approves.</span></span></span></li>
+<li><span class="rl">Agent checks a policy rule</span><span class="rv"><span class="pr"><span class="lab">Today:</span> <span class="tx">Searches a PDF or asks a supervisor while the customer waits.</span></span><span class="pr"><span class="lab">With Wiser:</span> <span class="tx">Asks the knowledge base by voice; the answer cites its source.</span></span></span></li>
+<li><span class="rl">Mandatory disclosures</span><span class="rv"><span class="pr"><span class="lab">Today:</span> <span class="tx">Read from a script; checked later on 2–3% of calls.</span></span><span class="pr"><span class="lab">With Wiser:</span> <span class="tx">Ticked live as they are said; instant alert on a wrong promise.</span></span></span></li>
+<li><span class="rl">Wrap-up and disposition</span><span class="rv"><span class="pr"><span class="lab">Today:</span> <span class="tx">Typed after every call.</span></span><span class="pr"><span class="lab">With Wiser:</span> <span class="tx">Drafted from the call; the agent reviews and saves.</span></span></span></li>
 </ul>
   <p class="note">Languages in the prototype: Hindi, English and Hinglish (code-switched) for speech; the prompter itself switches between English and Hindi (Devanagari).</p>
   <div class="foot"><span>Wiser by NautAI</span><span>4</span></div>
@@ -150,12 +156,12 @@
   <p class="kicker">06 · How it is built</p>
   <h1>A small, swappable stack</h1>
   <ul class="rows">
-<li><b>Voice in</b>. <span class="lab">What we use:</span> Browser mic (agent and customer pages); phone calls through Twilio Media Streams. <span class="lab">Why:</span> Customers need nothing but a phone.</li>
-<li><b>Speech to text</b>. <span class="lab">What we use:</span> Gemini Transcribe Live, one stream per speaker. <span class="lab">Why:</span> Handles Hindi-English code-switching on a live call.</li>
-<li><b>Understanding</b>. <span class="lab">What we use:</span> Rules engine first; Gemini 3.5 Flash-Lite turn engine with structured output. <span class="lab">Why:</span> Rules are instant and free; the model adds stage, prompts and form fields.</li>
-<li><b>Knowledge answers</b>. <span class="lab">What we use:</span> Gemini Flash with the campaign knowledge base cached in context. <span class="lab">Why:</span> Every answer cites a section; quotes are verified.</li>
-<li><b>Voice ask (agent)</b>. <span class="lab">What we use:</span> Browser speech recognition, hi-IN and en-IN. <span class="lab">Why:</span> No key, no extra cost; call mic muted while asking.</li>
-<li><b>App</b>. <span class="lab">What we use:</span> Python FastAPI gateway, Next.js web, Docker; Google Cloud Run in Mumbai. <span class="lab">Why:</span> Starts anywhere with docker compose; Indian data region in production.</li>
+<li><span class="rl">Voice in</span><span class="rv"><span class="pr"><span class="lab">Uses:</span> <span class="tx">Browser mic on the agent and customer pages; phone calls through Twilio Media Streams.</span></span><span class="pr"><span class="lab">Why:</span> <span class="tx">The customer needs nothing but a phone.</span></span></span></li>
+<li><span class="rl">Speech to text</span><span class="rv"><span class="pr"><span class="lab">Uses:</span> <span class="tx">Gemini Transcribe Live, one stream per speaker.</span></span><span class="pr"><span class="lab">Why:</span> <span class="tx">Handles Hindi-English code-switching on a live call.</span></span></span></li>
+<li><span class="rl">Understanding</span><span class="rv"><span class="pr"><span class="lab">Uses:</span> <span class="tx">Rules engine first, then the Gemini 3.5 Flash-Lite turn engine with structured output.</span></span><span class="pr"><span class="lab">Why:</span> <span class="tx">Rules are instant and free; the model adds stage, prompts and form fields.</span></span></span></li>
+<li><span class="rl">Knowledge answers</span><span class="rv"><span class="pr"><span class="lab">Uses:</span> <span class="tx">Gemini Flash with the campaign knowledge base cached in context.</span></span><span class="pr"><span class="lab">Why:</span> <span class="tx">Every answer cites a section, and its quote is verified.</span></span></span></li>
+<li><span class="rl">Voice ask (agent)</span><span class="rv"><span class="pr"><span class="lab">Uses:</span> <span class="tx">Browser speech recognition, hi-IN and en-IN.</span></span><span class="pr"><span class="lab">Why:</span> <span class="tx">No key, no extra cost; the call mic is muted while asking.</span></span></span></li>
+<li><span class="rl">App and hosting</span><span class="rv"><span class="pr"><span class="lab">Uses:</span> <span class="tx">Python FastAPI gateway, Next.js web, Docker; Google Cloud Run in Mumbai.</span></span><span class="pr"><span class="lab">Why:</span> <span class="tx">Starts anywhere with docker compose; Indian data region in production.</span></span></span></li>
 </ul>
   <p class="note">Models are chosen by environment variables (STT_MODEL, TURN_MODEL, ASK_MODEL), so a model can be swapped without a code change.</p>
   <div class="foot"><span>Wiser by NautAI</span><span>7</span></div>
@@ -164,14 +170,15 @@
 <!-- 8 -->
 <section class="slide">
   <p class="kicker">07 · What it depends on</p>
-  <h1>Every dependency has a fallback</h1>
+  <h1 style="margin-bottom:8px">Every dependency has a fallback</h1>
+  <p style="margin:0 0 16px">The voice tools, AI models and services we use, and what happens if they get costly or stop working.</p>
   <ul class="rows">
-<li><b>Gemini speech-to-text</b>. <span class="lab">Risk:</span> Per-minute cost at 100% of calls; model retirement; regional availability. <span class="lab">If it gets costly or stops working:</span> Swap the model by env var. Move routine traffic to self-hosted open Indic speech models (for example AI4Bharat) on our own GPUs. The recorded-call replay keeps demos and tests running with no model.</li>
-<li><b>Gemini turn engine</b>. <span class="lab">Risk:</span> Latency spikes, quota, price changes. <span class="lab">If it gets costly or stops working:</span> The rules engine keeps the checklist and mis-selling alerts working with no model; prompts fall back to rules after a 4-second deadline. Smaller open models (Gemma) are being evaluated for routine turns.</li>
-<li><b>Gemini knowledge answers</b>. <span class="lab">Risk:</span> Cost per question. <span class="lab">If it gets costly or stops working:</span> KB cached in context; per-call ask limits; if it fails the agent sees "Not in the knowledge base", never an invented answer.</li>
-<li><b>Browser speech (voice ask)</b>. <span class="lab">Risk:</span> Works in Chrome and Edge, not Firefox. <span class="lab">If it gets costly or stops working:</span> The button hides where unsupported and the agent types; the same question can go through our own speech-to-text instead.</li>
-<li><b>Twilio telephony</b>. <span class="lab">Risk:</span> Cost per minute; Indian number rules. <span class="lab">If it gets costly or stops working:</span> Browser customer link needs no telephony; production uses the BPO's own dialer (Exotel, Ozonetel and similar) through the same audio stream.</li>
-<li><b>Google Cloud Run</b>. <span class="lab">Risk:</span> Hosting cost, vendor lock-in. <span class="lab">If it gets costly or stops working:</span> Plain Docker images; runs on any cloud or on-premise for banks that require it.</li>
+<li><span class="rl">Gemini speech-to-text</span><span class="rv"><span class="pr"><span class="lab">Risk:</span> <span class="tx">Per-minute cost at 100% of calls; model retirement.</span></span><span class="pr"><span class="lab">Fallback:</span> <span class="tx">Swap the model by config; move routine traffic to self-hosted open Indic speech models (for example AI4Bharat).</span></span></span></li>
+<li><span class="rl">Gemini turn engine</span><span class="rv"><span class="pr"><span class="lab">Risk:</span> <span class="tx">Latency spikes, quota limits, price changes.</span></span><span class="pr"><span class="lab">Fallback:</span> <span class="tx">The rules engine keeps the checklist and alerts working with no model; rules-only prompts after a 4-second deadline.</span></span></span></li>
+<li><span class="rl">Gemini knowledge answers</span><span class="rv"><span class="pr"><span class="lab">Risk:</span> <span class="tx">Cost per question.</span></span><span class="pr"><span class="lab">Fallback:</span> <span class="tx">Knowledge base cached; per-call ask limits; says "Not in the knowledge base", never invents.</span></span></span></li>
+<li><span class="rl">Browser speech (voice ask)</span><span class="rv"><span class="pr"><span class="lab">Risk:</span> <span class="tx">Works in Chrome and Edge, not Firefox.</span></span><span class="pr"><span class="lab">Fallback:</span> <span class="tx">The agent types the question, or it goes through our own speech-to-text.</span></span></span></li>
+<li><span class="rl">Twilio telephony</span><span class="rv"><span class="pr"><span class="lab">Risk:</span> <span class="tx">Per-minute cost; Indian number rules.</span></span><span class="pr"><span class="lab">Fallback:</span> <span class="tx">The browser link needs no telephony; production uses the BPO's own dialer (Exotel, Ozonetel).</span></span></span></li>
+<li><span class="rl">Google Cloud Run</span><span class="rv"><span class="pr"><span class="lab">Risk:</span> <span class="tx">Hosting cost; lock-in.</span></span><span class="pr"><span class="lab">Fallback:</span> <span class="tx">Plain Docker images; any cloud, or on-premise for banks that require it.</span></span></span></li>
 </ul>
   <div class="foot"><span>Wiser by NautAI</span><span>8</span></div>
 </section>
@@ -209,10 +216,10 @@
   <p class="kicker">09 · Launch plan</p>
   <h1>First users through the call floors we already work with</h1>
   <ul class="rows">
-<li><b>Month 1</b>. <span class="lab">What we do:</span> Pilot one health-insurance desk of 10–20 agents at a BPO partner we already work with on post-call quality. Browser softphone, one campaign, Hindi and English. <span class="lab">How we measure it:</span> Applications completed per call, fields filled correctly, disclosures missed, agent minutes saved on wrap-up.</li>
-<li><b>Months 2–3</b>. <span class="lab">What we do:</span> Paid proof of concept: connect to the BPO's dialer, run on all calls of the campaign, add the insurer's real knowledge base. <span class="lab">How we measure it:</span> Conversion versus a control group; mis-selling alerts per 100 calls.</li>
-<li><b>Months 4–12</b>. <span class="lab">What we do:</span> More languages (Tamil, Bengali, Marathi, Telugu); more products (loans, credit cards, collections); more BPOs through partner referrals. <span class="lab">How we measure it:</span> Seats live; net revenue retention.</li>
-<li><b>Year 2</b>. <span class="lab">What we do:</span> Ship inside dialer platforms so any call centre on them can switch Wiser on. <span class="lab">How we measure it:</span> Seats sold through dialer partners.</li>
+<li><span class="rl">Month 1</span><span class="rv"><span class="pr"><span class="lab">Plan:</span> <span class="tx">Pilot one health-insurance desk of 10–20 agents at a BPO partner we already work with on call quality.</span></span><span class="pr"><span class="lab">Measure:</span> <span class="tx">Against the desk's baseline: +10% conversion, −20% after-call work, 90% of calls scored.</span></span></span></li>
+<li><span class="rl">Months 2–3</span><span class="rv"><span class="pr"><span class="lab">Plan:</span> <span class="tx">Paid proof of concept: connect to the BPO's dialer, run on every call of the campaign, load the insurer's real knowledge base.</span></span><span class="pr"><span class="lab">Measure:</span> <span class="tx">Conversion versus a control group; mis-selling alerts per 100 calls.</span></span></span></li>
+<li><span class="rl">Months 4–12</span><span class="rv"><span class="pr"><span class="lab">Plan:</span> <span class="tx">More languages (Tamil, Bengali, Marathi, Telugu), more products (loans, cards, collections), more BPOs by referral.</span></span><span class="pr"><span class="lab">Measure:</span> <span class="tx">Seats live; net revenue retention.</span></span></span></li>
+<li><span class="rl">Year 2</span><span class="rv"><span class="pr"><span class="lab">Plan:</span> <span class="tx">Ship inside dialer platforms so any call centre on them can switch Wiser on.</span></span><span class="pr"><span class="lab">Measure:</span> <span class="tx">Seats sold through dialer partners.</span></span></span></li>
 </ul>
   <p style="margin-top:16px"><b>Why this works:</b> one BPO serves many insurers, so one partner opens many campaigns. Our post-call quality product already gives us the relationships and the call data to tune prompts.</p>
   <div class="foot"><span>Wiser by NautAI</span><span>10</span></div>
@@ -234,9 +241,8 @@
 <section class="slide">
   <p class="kicker">11 · Team and next</p>
   <h1>NautAI: we already work inside BFSI call floors</h1>
-  <div class="cols c3">
+  <div class="cols c2">
     <div class="card"><h2>Madhusudan Baldua</h2><p>Data and AI. Data scientist, MTech, IISc Bangalore.</p></div>
-    <div class="card"><h2>Deepankar Sharma</h2><p>Sales and clients. Senior analyst, data services.</p></div>
     <div class="card"><h2>Keshav Lakhotia</h2><p>Engineering. Software engineer, 6 years of experience.</p></div>
   </div>
   <h2 style="margin-top:26px">For the finale we will build</h2>
