@@ -7,7 +7,7 @@
 | 1b | Starts and shows the main screen with no `.env` and no keys ("Gemini key not set") | Verified by CI on a clean machine | `.github/workflows/compose.yml` |
 | 1c | `.env.example` with placeholders for every variable | Done | `.env.example` |
 | 1d | 300+ lines of our own code written during the hackathon | Done, listed in the README | README "Built during this hackathon" |
-| 2 | YouTube demo, 3:00 or less, public or unlisted | To do: record and upload | `docs/video-script.md` |
+| 2 | YouTube demo, 3:00 or less, public or unlisted | Video made (2:53, 1080p); to do: upload as Unlisted | `Wiser-Round2-Demo.mp4` (not in the repo); script in `docs/video-script.md` |
 | 3 | Pitch deck PDF (30 pages or fewer, 10 MB or less, text readable) | Done: 12 pages | `deck/Wiser-NautAI-pitch.pdf` |
 | 4 | Live link (optional bonus) | Done: same commit as the repo, Gemini on, no login for the home screen | https://rta-web-ljjdhbqxfq-el.a.run.app |
 

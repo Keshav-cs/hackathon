@@ -1,21 +1,22 @@
-# Demo video script (3:00 max, YouTube unlisted)
+# Round 2 demo video: script as produced (2:53)
 
-Goal: in under 3 minutes, show that **a health-insurance application is completed by speaking**, live, in Hinglish, and that the repo starts with one command. Reuse clips from the existing product video where they already show these beats; re-record only what's missing.
+File: `Wiser-Round2-Demo.mp4` (1920×1080, 30 fps, 2:53). Upload to YouTube as **Unlisted** (or Public), not Private.
 
-Record at 1080p, browser zoom 110–125% so text is readable. Two browser windows side by side for the live call: agent screen (left, large) and customer page (right, small), or the customer on a phone.
+Everything on screen in the app sections is a recording of the real app on the live link (https://rta-web-ljjdhbqxfq-el.a.run.app), playing the recorded Hinglish demo call with its real audio. The screen itself is labelled "Demo replay". Voice-over: Windows en-IN "Heera" voice. One clip is reused from our earlier product video and labelled as such.
 
-| Time | On screen | Voice-over (say it, or use captions) |
+| Time | On screen | Voice-over / sound |
 |---|---|---|
-| 0:00–0:15 | Home screen (`/`): headline "Buy health insurance by talking, not by filling a form" | "Most Indians who start an online health-insurance form never finish it. It's long, it's in English, it's full of jargon. Wiser turns that form into a conversation." |
-| 0:15–0:25 | Lead card: "Online quote form (abandoned)" | "Ankit dropped off the online form. An agent calls him back. Watch what happens when he just talks." |
-| 0:25–1:35 | **Live call** in Hinglish. Customer: "Main, wife, beta aur papa. Papa 62 ke hain, unko sugar hai." Show: transcript, *Members count 4*, *Eldest age 62*, *Health conditions: diabetes* filling in the application with their quotes; checklist C1–C3 ticking; the "Ask next" prompt changing | "Nobody is typing. Wiser hears both sides. The application fills itself from what Ankit says, and every field shows the line it came from. The checklist ticks as the agent says the required disclosures." |
-| 1:35–1:55 | Customer objects: "Office ka cover hai na." Objection prompt appears; agent reads it | "When Ankit objects, the agent gets the right answer on screen, in the same language." |
-| 1:55–2:15 | Agent clicks the **mic** in the ask box and says "free look kitne din ka hai?". Call mic mutes; answer appears with source and quote | "The agent can ask the knowledge base by voice. The customer doesn't hear it. The answer comes with its source." |
-| 2:15–2:30 | Agent says "claim 100% approve hoga". Red mis-selling alert | "And if the agent says something they shouldn't, Wiser flags it on the spot." |
-| 2:30–2:45 | End call → wrap-up review → consent ticks → Save → "Sent to QA" | "At the end, the agent reviews and approves. Nothing is saved without them and without the customer's consent." |
-| 2:45–3:00 | Terminal: `docker compose up --build`, then the home screen at localhost:3000 with "Gemini key not set" and **Play the recorded Hinglish call** | "It runs with one command and no keys. Wiser: buy health insurance by talking. Code is on GitHub." |
+| 0:00 | Title card: "Buy health insurance by talking, not by filling a form" · Theme: Healthcare access | "Wiser, by team NautAI. Buy health insurance by talking, not by filling a form." |
+| 0:08 | Problem card: 40 crore without cover; long English forms; agent re-collects everything; 2–3% of calls checked | "Forty crore Indians have no health cover. Buying it online means a long English form, full of jargon, and many give up. Then an agent calls back and collects it all again: typing, following a script, and remembering every required disclosure." |
+| 0:27 | Solution card: customer talks → agent guided live → application fills itself | "Wiser turns the form into a conversation. The customer talks in Hindi, English, or both. Wiser guides the agent live, and fills the application from what is said." |
+| 0:40 | Live app home screen ("Live calls are ready") | "Here is the working prototype, live on Google Cloud. It also runs with one docker compose command, no keys needed." |
+| 0:50 | Real call, Hinglish audio: members, ages, diabetes, sum insured, premium fill from speech; waiting-period disclosure prompted; objection appears | Call audio only, with captions |
+| 1:29 | Objection reply shown and used; "claim 100% approve hoga" → compliance alert | Call audio only, with captions |
+| 1:44 | Customer agrees; free-look disclosure and payment-link permission prompted and ticked | Call audio only, with captions |
+| 1:56 | Wrap-up review (8 of 8 fields filled) → Save → "What Wiser did on this call" (QA score labelled sample) | "When the call ends, the application and wrap-up are already filled. The agent reviews and saves, and sees what Wiser did: prompts followed, must-say lines covered, and a mis-selling promise caught." |
+| 2:11 | Voice ask: the real ask box with the mic button | "Agents can also ask the knowledge base by voice. The call mic mutes, so the customer never hears the question." |
+| 2:20 | Product-video clip: post-call learning loop | "After each call, quality scoring finds what to fix, and feeds better prompts into the next call." |
+| 2:28 | Card: built in Round 2 · depends on · launch (pilot targets +10% conversion, −20% after-call work, 90% calls scored) | "This round, we built the keyless one-command start, this home screen, voice ask, and a clean-machine check. Wiser runs on Gemini, with a rules engine as the fallback. We launch with a health-insurance desk at a BPO partner we already work with." |
+| 2:48 | Logo, repo and live link | "Wiser. Buy health insurance by talking." |
 
-Notes
-- Keep it at or under **3:00**. Check the uploaded length on YouTube; it must be Public or Unlisted (not Private).
-- If the live call is unreliable on the day, record 0:25–2:45 with **Play the recorded Hinglish call** (it plays the real call audio) and record the voice-ask beat separately on a live call.
-- Don't show any real phone number, key or email on screen.
+Not shown: a live spoken voice ask with its answer (headless recording can't feed a microphone to browser speech recognition). The video shows the real mic button and says what it does; it does not fake an answer.
