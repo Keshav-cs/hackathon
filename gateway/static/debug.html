@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTA gateway debug</title>
+<style>
+  :root { color-scheme: light dark; --bg:#fafafa; --fg:#1a1a1a; --mute:#666; --card:#fff; --line:#ddd; --ok:#1a7f37; --bad:#c62828; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#121212; --fg:#eee; --mute:#999; --card:#1d1d1d; --line:#333; } }
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 0; padding: 12px 16px; background: var(--bg); color: var(--fg); }
+  h1 { font-size: 16px; margin: 0 0 8px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; min-width: 0; }
+  button { padding: 6px 10px; cursor: pointer; }
+  select, input { padding: 5px; max-width: 100%; }
+  .meter { width: 120px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .meter > div { height: 100%; width: 0; background: var(--ok); }
+  #log { height: 320px; overflow: auto; font: 12px/1.35 ui-monospace, monospace; white-space: pre-wrap; word-break: break-word; }
+  #transcript div { margin: 2px 0; }
+  .partial { color: var(--mute); font-style: italic; }
+  .agent b { color: #1565c0; } .customer b { color: #8e24aa; }
+  .mute { color: var(--mute); }
+  #prompts div { border-left: 3px solid var(--line); padding: 2px 6px; margin: 4px 0; }
+</style>
+</head>
+<body>
+<h1>RTA gateway debug</h1>
+<div class="row">
+  <button id="mkroom">New room</button>
+  <span id="roominfo" class="mute">no room</span>
+  <span id="stats" class="mute"></span>
+</div>
+<div class="cols">
+  <div class="card">
+    <div class="row"><strong>Agent</strong><select id="dev-agent"></select></div>
+    <div class="row"><button id="mic-agent" disabled>Start agent mic</button><div class="meter"><div id="lvl-agent"></div></div></div>
+    <div class="row">
+      <input id="say" placeholder="inject text turn" style="flex:1">
+      <select id="say-who"><option>agent</option><option>customer</option></select>
+      <button id="say-btn" disabled>Send</button>
+    </div>
+    <div class="row">
+      <input id="ask" placeholder="ask the KB, e.g. free look kitne din?" style="flex:1"><button id="ask-btn" disabled>Ask</button>
+    </div>
+    <div class="row">
+      <button id="end-btn" disabled>call_end</button>
+      <label><input type="checkbox" id="c-rec"> recording consent</label>
+      <label><input type="checkbox" id="c-data"> data consent</label>
+      <button id="save-btn" disabled>wrapup_save</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row"><strong>Customer</strong><select id="dev-customer"></select></div>
+    <div class="row"><button id="mic-customer" disabled>Start customer mic</button><div class="meter"><div id="lvl-customer"></div></div></div>
+    <div class="row mute" id="cust-status">status: -</div>
+    <div class="row mute">Stage: <span id="stage">-</span></div>
+    <div id="prompts"></div>
+  </div>
+</div>
+<div class="cols" style="margin-top:12px">
+  <div class="card"><strong>Transcript</strong><div id="transcript"></div></div>
+  <div class="card"><strong>Raw events (agent socket)</strong><div id="log"></div></div>
+</div>
+<script>
+const WORKLET = `
+class P extends AudioWorkletProcessor {
+  constructor(){ super(); this.r = sampleRate/16000; this.p = 0; this.c = new Float32Array(0); this.f = new Int16Array(1600); this.n = 0; }
+  process(inputs){
+    const ch = inputs[0] && inputs[0][0]; if (!ch) return true;
+    const b = new Float32Array(this.c.length + ch.length); b.set(this.c); b.set(ch, this.c.length);
+    let p = this.p; const r = this.r;
+    while (p + r <= b.length) {
+      let s;
+      if (r >= 1) { const a = Math.floor(p), e = Math.floor(p + r); let t = 0; for (let i = a; i < e; i++) t += b[i]; s = t / Math.max(1, e - a); }
+      else { const i = Math.floor(p), f = p - i; s = b[i]*(1-f) + (b[i+1] ?? b[i])*f; }
+      s = Math.max(-1, Math.min(1, s)); this.f[this.n++] = s < 0 ? s*0x8000 : s*0x7fff;
+      if (this.n === 1600) { const o = this.f.buffer.slice(0); this.port.postMessage(o, [o]); this.n = 0; }
+      p += r;
+    }
+    const k = Math.floor(p); this.c = b.slice(k); this.p = p - k; return true;
+  }
+}
+registerProcessor("pcm16", P);`;
+
+let room = null, tokens = {}, sockets = {}, mics = {};
+const $ = (id) => document.getElementById(id);
+const latencies = [];
+const transcript = new Map();
+
+function logEv(obj) {
+  const el = $("log");
+  el.textContent += JSON.stringify(obj) + "\n";
+  el.scrollTop = el.scrollHeight;
+}
+
+function pct(a, q) { if (!a.length) return "-"; const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(q * s.length))]; }
+
+const prompts = new Map();
+function renderPrompts() {
+  $("prompts").innerHTML = "";
+  for (const p of prompts.values()) {
+    const d = document.createElement("div");
+    d.textContent = `[${p.kind}] ${p.title} — ${p.body.slice(0, 160)}`;
+    $("prompts").appendChild(d);
+  }
+}
+
+function renderTranscript() {
+  const el = $("transcript");
+  el.innerHTML = "";
+  const items = [...transcript.values()].sort((a, b) => Number(a.turn_id.slice(1)) - Number(b.turn_id.slice(1)));
+  for (const t of items) {
+    const d = document.createElement("div");
+    d.className = t.speaker + (t.final ? "" : " partial");
+    const b = document.createElement("b"); b.textContent = `${t.turn_id} ${t.speaker}: `;
+    d.appendChild(b); d.appendChild(document.createTextNode(t.text + (t.lat ? `  [stt ${t.lat.stt_ms} / llm ${t.lat.llm_ms} / total ${t.lat.total_ms} ms]` : "")));
+    el.appendChild(d);
+  }
+}
+
+function onEvent(e) {
+  logEv(e);
+  if (e.type === "transcript") { const prev = transcript.get(e.turn_id) || {}; transcript.set(e.turn_id, { ...prev, ...e }); renderTranscript(); }
+  if (e.type === "latency") {
+    latencies.push(e.total_ms);
+    const t = transcript.get(e.turn_id); if (t) { t.lat = e; renderTranscript(); }
+    $("stats").textContent = `turns ${latencies.length} · total p50 ${pct(latencies, .5)} ms · p95 ${pct(latencies, .95)} ms`;
+  }
+  if (e.type === "stage") $("stage").textContent = e.stage;
+  if (e.type === "prompt") { prompts.set(e.prompt_id, e); renderPrompts(); }
+  if (e.type === "prompt_clear") { prompts.delete(e.prompt_id); renderPrompts(); }
+}
+
+function connect(role) {
+  const proto = location.protocol === "https:" ? "wss" : "ws";
+  const ws = new WebSocket(`${proto}://${location.host}/call/${room}?role=${role}`);
+  ws.binaryType = "arraybuffer";
+  ws.onmessage = (m) => {
+    const e = JSON.parse(m.data);
+    if (role === "agent") onEvent(e); else $("cust-status").textContent = "status: " + e.status;
+  };
+  ws.onclose = (c) => logEv({ socket: role, closed: c.code });
+  sockets[role] = ws;
+  return new Promise((res) => {
+    ws.onopen = () => { ws.send(JSON.stringify({ type: "auth", token: tokens[role] })); res(); };
+  });
+}
+
+async function listDevices() {
+  try { (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach(t => t.stop()); } catch (e) { logEv({ mic_error: String(e) }); }
+  const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "audioinput");
+  for (const role of ["agent", "customer"]) {
+    const sel = $("dev-" + role); sel.innerHTML = "";
+    devs.forEach((d, i) => { const o = document.createElement("option"); o.value = d.deviceId; o.textContent = d.label || `mic ${i + 1}`; sel.appendChild(o); });
+  }
+  if (devs.length > 1) $("dev-customer").selectedIndex = 1;
+}
+
+async function toggleMic(role) {
+  if (mics[role]) { await mics[role].stop(); mics[role] = null; $("mic-" + role).textContent = `Start ${role} mic`; return; }
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: { exact: $("dev-" + role).value }, channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  const ctx = new AudioContext();
+  const url = URL.createObjectURL(new Blob([WORKLET], { type: "application/javascript" }));
+  await ctx.audioWorklet.addModule(url); URL.revokeObjectURL(url);
+  const src = ctx.createMediaStreamSource(stream);
+  const node = new AudioWorkletNode(ctx, "pcm16", { numberOfInputs: 1, numberOfOutputs: 0 });
+  node.port.onmessage = (m) => {
+    const ws = sockets[role]; if (ws && ws.readyState === 1) ws.send(m.data);
+    const v = new Int16Array(m.data); let s = 0; for (let i = 0; i < v.length; i++) s += v[i] * v[i];
+    $("lvl-" + role).style.width = Math.min(100, Math.sqrt(s / v.length) / 60) + "%";
+  };
+  src.connect(node);
+  mics[role] = { stop: async () => { node.port.onmessage = null; src.disconnect(); stream.getTracks().forEach(t => t.stop()); await ctx.close(); $("lvl-" + role).style.width = "0"; } };
+  $("mic-" + role).textContent = `Stop ${role} mic (${ctx.sampleRate} Hz)`;
+}
+
+function send(cmd) { sockets.agent.send(JSON.stringify(cmd)); logEv({ sent: cmd }); }
+
+$("mkroom").onclick = async () => {
+  for (const r of ["agent", "customer"]) { if (mics[r]) await toggleMic(r); sockets[r]?.close(); }
+  transcript.clear(); latencies.length = 0; prompts.clear(); renderTranscript(); renderPrompts(); $("log").textContent = "";
+  const r = await (await fetch("/api/demo/rooms", { method: "POST" })).json();
+  room = r.room; tokens = { agent: r.agent_token, customer: r.customer_token };
+  $("roominfo").textContent = `room ${room} (tokens valid 15 min)`;
+  await connect("agent"); await connect("customer");
+  for (const id of ["mic-agent", "mic-customer", "say-btn", "ask-btn", "end-btn", "save-btn"]) $(id).disabled = false;
+  await listDevices();
+};
+$("mic-agent").onclick = () => toggleMic("agent").catch(e => logEv({ mic_error: String(e) }));
+$("mic-customer").onclick = () => toggleMic("customer").catch(e => logEv({ mic_error: String(e) }));
+$("say-btn").onclick = async () => {
+  const text = $("say").value.trim(); if (!text) return;
+  await fetch(`/api/rooms/${room}/text-turn`, { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + tokens.agent }, body: JSON.stringify({ speaker: $("say-who").value, text }) });
+  $("say").value = "";
+};
+$("ask-btn").onclick = () => { const q = $("ask").value.trim(); if (q) send({ type: "ask", question: q }); };
+$("end-btn").onclick = () => send({ type: "call_end" });
+$("save-btn").onclick = () => {
+  const w = [...transcript.values()].length; // fields come from the last wrapup event, if any
+  const last = JSON.parse(($("log").textContent.trim().split("\n").reverse().find(l => l.includes('"type":"wrapup"')) || "null"));
+  send({ type: "wrapup_save", fields: last ? last.fields : {}, disposition: last ? last.disposition : "callback",
+         consent: { recording: $("c-rec").checked, data: $("c-data").checked } });
+};
+</script>
+</body>
+</html>

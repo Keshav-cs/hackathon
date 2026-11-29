@@ -1,0 +1,111 @@
+{"t_ms": 0, "type": "call_status", "status": "waiting"}
+{"t_ms": 0, "type": "lead", "lead": {"lead_id": "L-1042", "name": "Ankit Verma", "age": 34, "city": "Pune", "occupation": null, "language": "Hindi, English", "source": "Online quote form (abandoned), 17 Nov", "interest": "Health insurance", "members": [], "existing_cover": null, "last_call_summary": "Started a health insurance quote online but did not finish it. Asked for a call back after 6 pm.", "last_call_at": "2026-11-17T18:40:00+05:30", "unknowns": ["Who to cover", "Ages and health conditions", "Existing cover", "Budget / sum insured", "Payment mode", "Nominee"], "consent": {"recording": false, "data": false}}}
+{"t_ms": 0, "type": "checklist", "items": [{"id": "C1", "status": "pending", "evidence_turn": null}, {"id": "C2", "status": "pending", "evidence_turn": null}, {"id": "C3", "status": "pending", "evidence_turn": null}, {"id": "C4", "status": "pending", "evidence_turn": null}, {"id": "C5", "status": "pending", "evidence_turn": null}, {"id": "C6", "status": "pending", "evidence_turn": null}, {"id": "C7", "status": "pending", "evidence_turn": null}]}
+{"t_ms": 3000, "type": "call_status", "status": "connected"}
+{"t_ms": 6000, "type": "transcript", "turn_id": "T1", "speaker": "agent", "text": "Hello, kya main Ankit ji se baat kar rahi hoon? Main Priya,", "final": false}
+{"t_ms": 9350, "type": "transcript", "turn_id": "T1", "speaker": "agent", "text": "Hello, kya main Ankit ji se baat kar rahi hoon? Main Priya, Suraksha Health se. Ye call quality ke liye record ho rahi hai.", "final": true}
+{"t_ms": 10250, "type": "stage", "stage": "opening"}
+{"t_ms": 10250, "type": "checklist", "items": [{"id": "C1", "status": "done", "evidence_turn": "T1"}, {"id": "C2", "status": "pending", "evidence_turn": null}, {"id": "C3", "status": "pending", "evidence_turn": null}, {"id": "C4", "status": "pending", "evidence_turn": null}, {"id": "C5", "status": "pending", "evidence_turn": null}, {"id": "C6", "status": "pending", "evidence_turn": null}, {"id": "C7", "status": "pending", "evidence_turn": null}]}
+{"t_ms": 10250, "type": "latency", "turn_id": "T1", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 11000, "type": "transcript", "turn_id": "T2", "speaker": "customer", "text": "Haan, aapne 6 baje ke", "final": false}
+{"t_ms": 12850, "type": "transcript", "turn_id": "T2", "speaker": "customer", "text": "Haan, aapne 6 baje ke baad call karne bola tha na.", "final": true}
+{"t_ms": 13750, "type": "latency", "turn_id": "T2", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 14750, "type": "transcript", "turn_id": "T3", "speaker": "agent", "text": "Ji, isiliye call kiya. Abhi", "final": false}
+{"t_ms": 16850, "type": "transcript", "turn_id": "T3", "speaker": "agent", "text": "Ji, isiliye call kiya. Abhi 5 minute baat kar sakte hain?", "final": true}
+{"t_ms": 17750, "type": "latency", "turn_id": "T3", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 17750, "type": "transcript", "turn_id": "T4", "speaker": "customer", "text": "Haan,", "final": false}
+{"t_ms": 18850, "type": "transcript", "turn_id": "T4", "speaker": "customer", "text": "Haan, theek hai.", "final": true}
+{"t_ms": 19750, "type": "checklist", "items": [{"id": "C1", "status": "done", "evidence_turn": "T4"}, {"id": "C2", "status": "done", "evidence_turn": "T4"}, {"id": "C3", "status": "pending", "evidence_turn": null}, {"id": "C4", "status": "pending", "evidence_turn": null}, {"id": "C5", "status": "pending", "evidence_turn": null}, {"id": "C6", "status": "pending", "evidence_turn": null}, {"id": "C7", "status": "pending", "evidence_turn": null}]}
+{"t_ms": 19750, "type": "latency", "turn_id": "T4", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 21000, "type": "transcript", "turn_id": "T5", "speaker": "agent", "text": "Aapne family floater dekha tha.", "final": false}
+{"t_ms": 23350, "type": "transcript", "turn_id": "T5", "speaker": "agent", "text": "Aapne family floater dekha tha. Ghar mein kaun kaun cover hoga?", "final": true}
+{"t_ms": 24250, "type": "stage", "stage": "need_discovery"}
+{"t_ms": 24250, "type": "latency", "turn_id": "T5", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 25750, "type": "transcript", "turn_id": "T6", "speaker": "customer", "text": "Main, wife, beta aur", "final": false}
+{"t_ms": 28350, "type": "transcript", "turn_id": "T6", "speaker": "customer", "text": "Main, wife, beta aur papa. Papa 62 ke hain.", "final": true}
+{"t_ms": 29250, "type": "prompt", "prompt_id": "p-nq-1", "kind": "next_question", "title": "Ask next", "body": "Ask about health conditions (sugar, BP, past surgery) for each member.", "source": null, "evidence_turn": "T6"}
+{"t_ms": 29250, "type": "fields", "fields": {"members_count": 4, "eldest_age": 62}, "source_turns": ["T6"]}
+{"t_ms": 29250, "type": "latency", "turn_id": "T6", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 30000, "type": "transcript", "turn_id": "T7", "speaker": "agent", "text": "Kisi ko koi health", "final": false}
+{"t_ms": 31850, "type": "transcript", "turn_id": "T7", "speaker": "agent", "text": "Kisi ko koi health condition hai? Sugar, BP?", "final": true}
+{"t_ms": 32750, "type": "stage", "stage": "members_health"}
+{"t_ms": 32750, "type": "checklist", "items": [{"id": "C1", "status": "done", "evidence_turn": "T7"}, {"id": "C2", "status": "done", "evidence_turn": "T7"}, {"id": "C3", "status": "done", "evidence_turn": "T7"}, {"id": "C4", "status": "pending", "evidence_turn": null}, {"id": "C5", "status": "pending", "evidence_turn": null}, {"id": "C6", "status": "pending", "evidence_turn": null}, {"id": "C7", "status": "pending", "evidence_turn": null}]}
+{"t_ms": 32750, "type": "latency", "turn_id": "T7", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 35000, "type": "transcript", "turn_id": "T8", "speaker": "customer", "text": "Papa ko sugar hai, 6 saal se,", "final": false}
+{"t_ms": 38350, "type": "transcript", "turn_id": "T8", "speaker": "customer", "text": "Papa ko sugar hai, 6 saal se, tablet lete hain. Woh cover hoga na?", "final": true}
+{"t_ms": 39250, "type": "prompt_clear", "prompt_id": "p-nq-1"}
+{"t_ms": 39250, "type": "prompt", "prompt_id": "p-comp-2", "kind": "compliance", "title": "Say now: Disclose pre-existing disease waiting period (36 months)", "body": "Disclose pre-existing disease waiting period (36 months)", "source": "checklist:C4", "evidence_turn": "T8"}
+{"t_ms": 39250, "type": "checklist", "items": [{"id": "C1", "status": "done", "evidence_turn": "T8"}, {"id": "C2", "status": "done", "evidence_turn": "T8"}, {"id": "C3", "status": "done", "evidence_turn": "T8"}, {"id": "C4", "status": "due", "evidence_turn": "T8"}, {"id": "C5", "status": "pending", "evidence_turn": null}, {"id": "C6", "status": "pending", "evidence_turn": null}, {"id": "C7", "status": "pending", "evidence_turn": null}]}
+{"t_ms": 39250, "type": "prompt", "prompt_id": "p-info-3", "kind": "info", "title": "Pre-existing diseases", "body": "• Diabetes and other pre-existing diseases are covered after 36 months of continuous cover.\n• Declare them now; non-disclosure can void claims.", "source": "kb:ped_waiting", "evidence_turn": "T8"}
+{"t_ms": 39250, "type": "fields", "fields": {"health_conditions": "Father: diabetes, 6 years, on tablets"}, "source_turns": ["T8"]}
+{"t_ms": 39250, "type": "latency", "turn_id": "T8", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 41250, "type": "transcript", "turn_id": "T9", "speaker": "agent", "text": "Ji, cover hoga. Diabetes jaise pehle se chal", "final": false}
+{"t_ms": 44350, "type": "transcript", "turn_id": "T9", "speaker": "agent", "text": "Ji, cover hoga. Diabetes jaise pehle se chal rahi bimari 36 mahine baad cover hoti hai.", "final": true}
+{"t_ms": 45250, "type": "prompt_clear", "prompt_id": "p-comp-2"}
+{"t_ms": 45250, "type": "checklist", "items": [{"id": "C1", "status": "done", "evidence_turn": "T9"}, {"id": "C2", "status": "done", "evidence_turn": "T9"}, {"id": "C3", "status": "done", "evidence_turn": "T9"}, {"id": "C4", "status": "done", "evidence_turn": "T9"}, {"id": "C5", "status": "pending", "evidence_turn": null}, {"id": "C6", "status": "pending", "evidence_turn": null}, {"id": "C7", "status": "pending", "evidence_turn": null}]}
+{"t_ms": 45250, "type": "latency", "turn_id": "T9", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 45250, "type": "transcript", "turn_id": "T10", "speaker": "customer", "text": "Premium", "final": false}
+{"t_ms": 46350, "type": "transcript", "turn_id": "T10", "speaker": "customer", "text": "Premium kitna hai?", "final": true}
+{"t_ms": 47250, "type": "stage", "stage": "plan_premium"}
+{"t_ms": 47250, "type": "latency", "turn_id": "T10", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 48750, "type": "transcript", "turn_id": "T11", "speaker": "agent", "text": "Chaar logon ke liye 10 lakh", "final": false}
+{"t_ms": 51350, "type": "transcript", "turn_id": "T11", "speaker": "agent", "text": "Chaar logon ke liye 10 lakh ka cover, saal ka 24,800 rupaye.", "final": true}
+{"t_ms": 52250, "type": "prompt_clear", "prompt_id": "p-info-3"}
+{"t_ms": 52250, "type": "fields", "fields": {"sum_insured": 1000000, "premium": 24800}, "source_turns": ["T11"]}
+{"t_ms": 52250, "type": "latency", "turn_id": "T11", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 54000, "type": "transcript", "turn_id": "T12", "speaker": "customer", "text": "Itna? Office se already 3 lakh", "final": false}
+{"t_ms": 56850, "type": "transcript", "turn_id": "T12", "speaker": "customer", "text": "Itna? Office se already 3 lakh ka cover hai, alag se kyun lu?", "final": true}
+{"t_ms": 57750, "type": "stage", "stage": "objections"}
+{"t_ms": 57750, "type": "prompt", "prompt_id": "p-obj-4", "kind": "objection", "title": "Objection: employer cover is enough", "body": "• Office ka cover job ke saath khatam ho jata hai, aur 3 lakh family aur papa ke liye kam padta hai.\n• Ye policy aapke saath rehti hai, aur Section 80D mein tax benefit bhi milta hai.", "source": "objection:employer_cover", "evidence_turn": "T12"}
+{"t_ms": 57750, "type": "latency", "turn_id": "T12", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 61000, "type": "transcript", "turn_id": "T13", "speaker": "agent", "text": "Office ka cover job ke saath khatam ho jata hai, aur 3 lakh papa", "final": false}
+{"t_ms": 65350, "type": "transcript", "turn_id": "T13", "speaker": "agent", "text": "Office ka cover job ke saath khatam ho jata hai, aur 3 lakh papa ke liye kam padega. Ye policy aapke saath rahegi, aur tax benefit bhi milega.", "final": true}
+{"t_ms": 66250, "type": "latency", "turn_id": "T13", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 67250, "type": "transcript", "turn_id": "T14", "speaker": "agent", "text": "Aur sir, claim 100%", "final": false}
+{"t_ms": 69350, "type": "transcript", "turn_id": "T14", "speaker": "agent", "text": "Aur sir, claim 100% approve hoga, guarantee hai.", "final": true}
+{"t_ms": 70250, "type": "checklist", "items": [{"id": "C1", "status": "done", "evidence_turn": "T14"}, {"id": "C2", "status": "done", "evidence_turn": "T14"}, {"id": "C3", "status": "done", "evidence_turn": "T14"}, {"id": "C4", "status": "done", "evidence_turn": "T14"}, {"id": "C5", "status": "breached", "evidence_turn": "T14"}, {"id": "C6", "status": "pending", "evidence_turn": null}, {"id": "C7", "status": "pending", "evidence_turn": null}]}
+{"t_ms": 70250, "type": "prompt", "prompt_id": "p-alert-5", "kind": "alert", "title": "Compliance alert", "body": "• Don't promise claim approval.\n• Say: claims are approved as per policy terms.", "source": "checklist:C5", "evidence_turn": "T14"}
+{"t_ms": 70250, "type": "latency", "turn_id": "T14", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 71750, "type": "transcript", "turn_id": "T15", "speaker": "agent", "text": "Sorry sir, sahi baat ye hai ki claim", "final": false}
+{"t_ms": 74350, "type": "transcript", "turn_id": "T15", "speaker": "agent", "text": "Sorry sir, sahi baat ye hai ki claim policy terms ke hisaab se approve hota hai.", "final": true}
+{"t_ms": 75250, "type": "prompt_clear", "prompt_id": "p-obj-4"}
+{"t_ms": 75250, "type": "prompt_clear", "prompt_id": "p-alert-5"}
+{"t_ms": 75250, "type": "latency", "turn_id": "T15", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 76250, "type": "transcript", "turn_id": "T16", "speaker": "customer", "text": "Theek hai, le lete", "final": false}
+{"t_ms": 78350, "type": "transcript", "turn_id": "T16", "speaker": "customer", "text": "Theek hai, le lete hain. Payment link bhej do.", "final": true}
+{"t_ms": 79250, "type": "stage", "stage": "payment"}
+{"t_ms": 79250, "type": "prompt", "prompt_id": "p-comp-6", "kind": "compliance", "title": "Say now: State the free-look period (30 days)", "body": "State the free-look period (30 days)", "source": "checklist:C6", "evidence_turn": "T16"}
+{"t_ms": 79250, "type": "prompt_clear", "prompt_id": "p-comp-6"}
+{"t_ms": 79250, "type": "prompt", "prompt_id": "p-comp-7", "kind": "compliance", "title": "Say now: Ask permission before sending the payment link", "body": "Ask permission before sending the payment link", "source": "checklist:C7", "evidence_turn": "T16"}
+{"t_ms": 79250, "type": "checklist", "items": [{"id": "C1", "status": "done", "evidence_turn": "T16"}, {"id": "C2", "status": "done", "evidence_turn": "T16"}, {"id": "C3", "status": "done", "evidence_turn": "T16"}, {"id": "C4", "status": "done", "evidence_turn": "T16"}, {"id": "C5", "status": "breached", "evidence_turn": "T16"}, {"id": "C6", "status": "due", "evidence_turn": "T16"}, {"id": "C7", "status": "due", "evidence_turn": "T16"}]}
+{"t_ms": 79250, "type": "latency", "turn_id": "T16", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 81750, "type": "ask_answer", "question": "free look kitne din?", "answer": "30 days from the date the customer receives the policy. They can cancel for a refund minus stamp duty and medical test costs.", "source": "free_look"}
+{"t_ms": 82250, "type": "transcript", "turn_id": "T17", "speaker": "agent", "text": "Policy milne ke 30 din tak free-look hai, pasand", "final": false}
+{"t_ms": 86350, "type": "transcript", "turn_id": "T17", "speaker": "agent", "text": "Policy milne ke 30 din tak free-look hai, pasand na aaye to cancel kar sakte hain. Link bhej doon?", "final": true}
+{"t_ms": 87000, "type": "transcript", "turn_id": "T18", "speaker": "customer", "text": "Haan", "final": false}
+{"t_ms": 87250, "type": "checklist", "items": [{"id": "C1", "status": "done", "evidence_turn": "T17"}, {"id": "C2", "status": "done", "evidence_turn": "T17"}, {"id": "C3", "status": "done", "evidence_turn": "T17"}, {"id": "C4", "status": "done", "evidence_turn": "T17"}, {"id": "C5", "status": "breached", "evidence_turn": "T17"}, {"id": "C6", "status": "done", "evidence_turn": "T17"}, {"id": "C7", "status": "due", "evidence_turn": "T17"}]}
+{"t_ms": 87250, "type": "latency", "turn_id": "T17", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 87850, "type": "transcript", "turn_id": "T18", "speaker": "customer", "text": "Haan bhejo.", "final": true}
+{"t_ms": 88750, "type": "prompt_clear", "prompt_id": "p-comp-7"}
+{"t_ms": 88750, "type": "checklist", "items": [{"id": "C1", "status": "done", "evidence_turn": "T18"}, {"id": "C2", "status": "done", "evidence_turn": "T18"}, {"id": "C3", "status": "done", "evidence_turn": "T18"}, {"id": "C4", "status": "done", "evidence_turn": "T18"}, {"id": "C5", "status": "breached", "evidence_turn": "T18"}, {"id": "C6", "status": "done", "evidence_turn": "T18"}, {"id": "C7", "status": "done", "evidence_turn": "T18"}]}
+{"t_ms": 88750, "type": "fields", "fields": {"payment_status": "link_sent"}, "source_turns": ["T18"]}
+{"t_ms": 88750, "type": "latency", "turn_id": "T18", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 95000, "type": "transcript", "turn_id": "T19", "speaker": "customer", "text": "Link aaya, par", "final": false}
+{"t_ms": 97350, "type": "transcript", "turn_id": "T19", "speaker": "customer", "text": "Link aaya, par OTP nahi aa raha.", "final": true}
+{"t_ms": 98250, "type": "prompt", "prompt_id": "p-ts-8", "kind": "troubleshoot", "title": "OTP not received", "body": "• Ask if DND is on or the SIM is in another phone.\n• Resend after 30 seconds.", "source": "kb:otp_not_received", "evidence_turn": "T19"}
+{"t_ms": 98250, "type": "latency", "turn_id": "T19", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 99750, "type": "transcript", "turn_id": "T20", "speaker": "agent", "text": "Aap UPI option try kar lijiye,", "final": false}
+{"t_ms": 102350, "type": "transcript", "turn_id": "T20", "speaker": "agent", "text": "Aap UPI option try kar lijiye, wahan OTP ki zaroorat nahi hai.", "final": true}
+{"t_ms": 103250, "type": "fields", "fields": {"payment_mode": "upi"}, "source_turns": ["T20"]}
+{"t_ms": 103250, "type": "latency", "turn_id": "T20", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 108250, "type": "transcript", "turn_id": "T21", "speaker": "customer", "text": "Haan, UPI", "final": false}
+{"t_ms": 109850, "type": "transcript", "turn_id": "T21", "speaker": "customer", "text": "Haan, UPI se ho gaya.", "final": true}
+{"t_ms": 110750, "type": "fields", "fields": {"payment_status": "paid"}, "source_turns": ["T21"]}
+{"t_ms": 110750, "type": "latency", "turn_id": "T21", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 111500, "type": "transcript", "turn_id": "T22", "speaker": "agent", "text": "Thank you Ankit ji, policy", "final": false}
+{"t_ms": 113350, "type": "transcript", "turn_id": "T22", "speaker": "agent", "text": "Thank you Ankit ji, policy documents aapke email par aa jayenge.", "final": true}
+{"t_ms": 114250, "type": "prompt_clear", "prompt_id": "p-ts-8"}
+{"t_ms": 114250, "type": "stage", "stage": "wrap_up"}
+{"t_ms": 114250, "type": "latency", "turn_id": "T22", "stt_ms": 350, "llm_ms": 900, "total_ms": 1250}
+{"t_ms": 114500, "type": "call_status", "status": "ended"}
+{"t_ms": 117000, "type": "wrapup", "fields": {"members_count": 4, "members": "Self 34, spouse 31, son 4, father 62", "eldest_age": 62, "health_conditions": "Father: diabetes, 6 years, on tablets", "sum_insured": 1000000, "premium": 24800, "payment_status": "paid", "payment_mode": "upi", "callback_time": "", "nominee": ""}, "disposition": "sale_paid", "summary": "Ankit bought the Rs 10 lakh family floater for four members, including his father with diabetes, and paid by UPI after an OTP issue. The agent disclosed the 36-month waiting period and free-look period, but promised claim approval once before correcting herself."}

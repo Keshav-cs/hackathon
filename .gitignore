@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.secrets/
+*service-account*.json
+*.sa.json
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.pytest_cache/
+node_modules/
+.next/
+web/out/
+*.wav
+!fixtures/*.wav
+recordings/

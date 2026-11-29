@@ -1,0 +1,25 @@
+{
+  "lead_id": "L-1042",
+  "name": "Ankit Verma",
+  "age": 34,
+  "city": "Pune",
+  "language": "Hindi, English",
+  "source": "Online quote form (abandoned), 17 Nov",
+  "interest": "Health insurance",
+  "members": [],
+  "existing_cover": null,
+  "last_call_summary": "Started a health insurance quote online but did not finish it. Asked for a call back after 6 pm.",
+  "last_call_at": "2026-11-17T18:40:00+05:30",
+  "unknowns": [
+    "Who to cover",
+    "Ages and health conditions",
+    "Existing cover",
+    "Budget / sum insured",
+    "Payment mode",
+    "Nominee"
+  ],
+  "consent": {
+    "recording": false,
+    "data": false
+  }
+}

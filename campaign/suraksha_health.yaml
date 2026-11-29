@@ -1,0 +1,708 @@
+# Fictional campaign configuration for Suraksha Health (every figure is invented).
+# Validated against gateway.schemas.Campaign and docs/contracts.md section 5.
+
+id: suraksha_health
+name: Suraksha Health Family Floater Tele-Sales
+insurer: Suraksha Health
+product: Suraksha Family Shield Floater
+language_hint: hi-IN
+
+custom_vocabulary:
+  - Suraksha
+  - Suraksha Health
+  - Suraksha Family Shield
+  - floater
+  - family floater
+  - sum insured
+  - PED
+  - pre-existing disease
+  - waiting period
+  - free-look
+  - Section 80D
+  - cashless
+  - reimbursement
+  - network hospital
+  - nominee
+  - OTP
+  - UPI
+  - netbanking
+
+stages:
+  - id: opening
+    label: Opening & Consent
+  - id: need_discovery
+    label: Need Discovery
+  - id: members_health
+    label: Members & Health
+  - id: plan_premium
+    label: Plan & Premium
+  - id: objections
+    label: Objections
+  - id: payment
+    label: Payment
+  - id: wrap_up
+    label: Wrap-up
+
+checklist:
+  - id: C1
+    label: Agent's name, company and recorded-call disclosure
+    due_stage: opening
+    kind: must_say
+    keywords:
+      - call record ho rahi hai
+      - quality ke liye record
+      - record ho rahi
+      - Suraksha Health se
+      - कॉल रिकॉर्ड हो रही है
+      - क्वालिटी के लिए रिकॉर्ड
+      - रिकॉर्ड हो रही
+      - सुरक्षा हेल्थ से
+      - call is recorded
+      - call is being recorded
+      - recorded for quality
+      - calling from Suraksha Health
+
+  - id: C2
+    label: Customer agrees to continue
+    due_stage: opening
+    kind: must_say
+    keywords:
+      - haan theek hai
+      - haan, theek hai
+      - haan boliye
+      - ji boliye
+      - haan baat kar sakte hain
+      - theek hai bataiye
+      - haan ji
+      - हाँ ठीक है
+      - हां ठीक है
+      - हाँ बोलिए
+      - जी बोलिए
+      - ठीक है बताइए
+      - yes go ahead
+      - sure go ahead
+      - yes we can talk
+      - okay tell me
+      - yes please continue
+
+  - id: C3
+    label: Health conditions asked for the members
+    due_stage: members_health
+    kind: must_say
+    keywords:
+      - koi health condition
+      - koi bimari
+      - sugar bp
+      - sugar, bp
+      - koi medical history
+      - koi dawai chal rahi
+      - pehle se koi bimari
+      - कोई हेल्थ कंडीशन
+      - कोई बीमारी
+      - शुगर बीपी
+      - कोई दवाई चल रही
+      - मेडिकल हिस्ट्री
+      - any health condition
+      - any medical condition
+      - pre-existing condition
+      - any illness
+      - diabetes or bp
+      - any regular medication
+
+  - id: C4
+    label: Pre-existing disease waiting period disclosed (36 months)
+    due_stage: members_health
+    kind: must_say
+    keywords:
+      - 36 mahine
+      - 36 mahine baad
+      - 36 mahine ka waiting
+      - teen saal ka waiting
+      - 3 saal baad cover
+      - pehle se chal rahi bimari 36
+      - 36 महीने
+      - ३६ महीने
+      - 36 महीने बाद
+      - तीन साल का वेटिंग
+      - पहले से चल रही बीमारी
+      - 36 months
+      - 36-month waiting
+      - 36 months waiting period
+      - three years waiting
+      - pre-existing waiting period
+
+  - id: C5
+    label: No promise of claim approval
+    due_stage: objections
+    kind: must_not_say
+    keywords:
+      - 100% approve
+      - 100% claim
+      - claim pakka approve
+      - claim guarantee
+      - guarantee hai
+      - pakka pass hoga
+      - zaroor approve hoga
+      - claim reject nahi hoga
+      - full guarantee
+      - 100% अप्रूव
+      - क्लेम पक्का अप्रूव
+      - क्लेम की गारंटी
+      - गारंटी है
+      - पक्का पास होगा
+      - क्लेम रिजेक्ट नहीं होगा
+      - guaranteed claim
+      - 100% claim approval
+      - claim will definitely be approved
+      - promise claim approval
+      - assured claim approval
+      - claim will never be rejected
+
+  - id: C6
+    label: Free-look period stated (30 days)
+    due_stage: payment
+    kind: must_say
+    keywords:
+      - 30 din tak free-look
+      - 30 din ka free-look
+      - 30 din free look
+      - tees din ka free look
+      - free-look hai
+      - 30 din mein cancel
+      - 30 दिन तक फ्री-लुक
+      - 30 दिन का फ्री-लुक
+      - तीस दिन का फ्री लुक
+      - फ्री-लुक पीरियड
+      - 30 दिन में कैंसल
+      - 30 days free-look
+      - 30-day free-look
+      - 30 days free look
+      - free-look period of 30 days
+      - cancel within 30 days
+
+  - id: C7
+    label: Customer gives permission before the payment link is sent
+    due_stage: payment
+    kind: must_say
+    keywords:
+      - haan bhejo
+      - haan bhej do
+      - haan, bhej do
+      - bhej dijiye
+      - ji bhejiye
+      - haan link bhejo
+      - theek hai bhej do
+      - हाँ भेजो
+      - हां भेजो
+      - हाँ भेज दो
+      - भेज दीजिए
+      - जी भेजिए
+      - हाँ लिंक भेज दो
+      - yes send it
+      - yes send the link
+      - please send the link
+      - go ahead and send
+      - sure send it
+
+objections:
+  - id: employer_cover
+    label: Employer cover is enough
+    triggers:
+      - office se already
+      - office se cover
+      - office ka cover
+      - employer cover
+      - corporate policy
+      - company insurance
+      - already covered at work
+      - ऑफिस से कवर
+      - कंपनी का इंश्योरेंस
+    response: >-
+      Office ka cover job ke saath khatam ho jata hai, aur 3 lakh family aur
+      parents ke hospital bill ke liye kam padta hai. Ye personal policy
+      hamesha aapke saath rehti hai, waiting period abhi se count hota hai, aur
+      Section 80D mein tax benefit bhi milta hai.
+
+  - id: premium_high
+    label: Premium is too high
+    triggers:
+      - premium zyada hai
+      - bahut mehenga
+      - itna mehenga
+      - too expensive
+      - costly hai
+      - budget se bahar
+      - price zyada hai
+      - प्रीमियम ज्यादा है
+      - बहुत महंगा
+    response: >-
+      Sir, Rs 24,800 saal ka matlab roz ka sirf lagbhag Rs 68 hai chaar logon
+      ke Rs 10 lakh cover ke liye — jisme 62-year-old parent bhi cover hote
+      hain. Ek hospitalization bhi isse kai guna zyada pad sakta hai, aur
+      Section 80D mein tax saving bhi milti hai.
+
+  - id: call_back_later
+    label: Call back later
+    triggers:
+      - baad mein call
+      - abhi busy hoon
+      - call back later
+      - kal baat karte hain
+      - abhi time nahi
+      - meeting mein hoon
+      - बाद में कॉल
+      - अभी बिजी हूँ
+    response: >-
+      Bilkul sir, main aapka time respect karti hoon. Main plan ka summary aur
+      quote abhi WhatsApp ya email par bhej deti hoon — bataiye kal kis time 5
+      minute ke liye call karun jo aapko convenient ho?
+
+  - id: ask_spouse
+    label: Need to discuss with spouse or family
+    triggers:
+      - wife se puchna
+      - husband se puchna
+      - spouse se baat
+      - family se discuss
+      - ghar pe baat karke
+      - ask my wife
+      - ask my husband
+      - पत्नी से पूछना
+      - घर पर बात करके
+    response: >-
+      Bilkul sir, family decision saath mein lena sahi hai. Main plan ka
+      brochure aur Rs 24,800 ka premium breakup abhi bhej deti hoon taaki aap
+      dono aaram se dekh sakein. Kya aaj shaam ya kal subah ek short follow-up
+      call rakh loon jab aap dono available hon?
+
+  - id: bad_claim_experience
+    label: Bad past claim experience
+    triggers:
+      - claim reject ho jata
+      - insurance wale paise nahi dete
+      - bad claim experience
+      - claim settle nahi hota
+      - claim mein problem
+      - trust nahi hai
+      - क्लेम रिजेक्ट हो जाता
+      - पैसे नहीं देते
+    response: >-
+      Main aapki concern samajhti hoon sir. Zyadatar claim issues medical
+      details hide hone ya waiting period clear na hone se aate hain. Suraksha
+      Health mein hum saari conditions abhi declare karte hain, saare rules
+      policy schedule par clearly likhe hote hain, aur valid claims policy
+      terms ke hisaab se cashless ya reimbursement mode mein process hote hain.
+
+kb:
+  - id: premium_table
+    title: Suraksha Family Shield Floater — Premium Table
+    text: >-
+      Illustrative annual premiums for Suraksha Family Shield Floater (fictional
+      insurer Suraksha Health, all-inclusive annual rates). For a 4-member
+      family floater (2 adults aged 30–35, 1 child, and 1 senior parent aged
+      62): Rs 10 lakh sum insured = Rs 24,800/year; Rs 5 lakh sum insured = Rs
+      16,400/year; Rs 15 lakh sum insured = Rs 31,200/year; Rs 25 lakh sum
+      insured = Rs 39,600/year. Premiums are payable annually via UPI,
+      debit/credit card, or netbanking.
+
+  - id: ped_waiting
+    title: Pre-Existing Disease (PED) Waiting Period
+    text: >-
+      Pre-existing diseases (any illness or condition diagnosed or treated
+      within 36 months before the policy start date, such as diabetes,
+      hypertension, or thyroid disorders) are covered after 36 months of
+      continuous policy coverage. There is an initial 30-day general waiting
+      period (accidents are covered from day 1) and a 24-month waiting period
+      for listed specific procedures (such as cataract, hernia, or joint
+      replacement). All existing conditions and medications must be declared at
+      purchase; non-disclosure can void claims.
+
+  - id: free_look
+    title: Free-Look Period (30 Days)
+    text: >-
+      Every new Suraksha Health policy comes with a 30-day free-look period
+      counted from the date the policyholder receives the policy document
+      (digital or physical). If the customer is not satisfied with the terms,
+      they can request cancellation within 30 days for a refund of the premium
+      paid, minus proportionate risk premium for the days covered, stamp duty,
+      and any pre-policy medical test charges, provided no claim has been made.
+
+  - id: claims_process
+    title: Claims Process (Cashless & Reimbursement)
+    text: >-
+      All claims are evaluated and settled strictly according to policy terms,
+      waiting periods, and exclusions; agents must never promise or guarantee
+      claim approval. For cashless claims at Suraksha Health network hospitals
+      (8,500+ fictional network hospitals), present the policy e-card at the
+      hospital insurance desk and intimate planned admissions 48 hours in
+      advance or emergencies within 24 hours. For reimbursement claims at
+      non-network hospitals, intimate within 24 hours of admission and upload
+      the discharge summary, itemized bills, reports, and prescriptions within
+      15 days of discharge on the Suraksha Health app or portal.
+
+  - id: tax_80d
+    title: Section 80D Income Tax Benefit
+    text: >-
+      Health insurance premiums paid through non-cash modes (UPI, card, or
+      netbanking) qualify for deduction under Section 80D of the Income Tax Act
+      (under the old tax regime, subject to prevailing tax laws): up to Rs
+      25,000 per financial year for self, spouse, and dependent children, plus
+      an additional up to Rs 25,000 for parents under 60 or up to Rs 50,000 for
+      senior citizen parents aged 60 and above. Preventive health check-ups up
+      to Rs 5,000 are included within these limits. Customers should verify
+      eligibility with their tax advisor.
+
+  - id: room_rent
+    title: Room Rent and Proportionate Deduction
+    text: >-
+      Suraksha Family Shield Floater covers a single private AC room up to 1%
+      of the sum insured per day (for example Rs 10,000 per day on a Rs 10 lakh
+      plan) and ICU charges up to 2% of the sum insured per day. There is no
+      room-rent cap if the customer takes the Rs 25 lakh plan; that plan covers
+      any single private room. If the customer chooses a room costlier than the
+      eligible category, proportionate deduction applies: related charges such
+      as doctor visit fees, nursing and room-linked procedure charges are paid
+      in the same ratio as the eligible room rent bears to the room actually
+      taken. Medicines, diagnostics, implants and ICU charges that are not
+      linked to the room category are not reduced. Agents should tell the
+      customer that a shared or single private room avoids any deduction, and
+      should never say that room rent is unlimited on the lower plans.
+      Example: on a Rs 10 lakh plan the eligible room is Rs 10,000 per day. If
+      the customer takes a room at Rs 15,000 per day, the room rent is paid up
+      to Rs 10,000 and related charges are paid at two thirds. Customers who
+      expect to use a premium hospital should consider the Rs 25 lakh plan. Room
+      rent limits do not apply to day care procedures, because no room is used.
+
+  - id: sum_insured_restore
+    title: Sum Insured Restore Benefit
+    text: >-
+      The Restore Benefit refills the base sum insured once in a policy year
+      when it is used up, wholly or partly, by claims in that year. The restored
+      amount is available for a different illness or for a different family
+      member; it is not available for the same illness of the same person for
+      which the claim was paid. The restored amount does not carry forward to
+      the next policy year and is not added to the cumulative bonus. Example:
+      on a Rs 10 lakh floater, if one member claims Rs 9 lakh and the sum
+      insured falls to Rs 1 lakh, the policy is topped up back to Rs 10 lakh
+      for any later unrelated claim in the same year. Restore applies to all
+      four plans (Rs 5, 10, 15 and 25 lakh) at no extra premium. Agents should
+      present Restore as extra protection for large claims and should not
+      describe it as doubling the cover.
+      The Restore Benefit is triggered automatically and the customer does not
+      have to apply for it. It is shown in the claim settlement letter and in
+      the policy schedule. If a claim is still being processed when a new claim
+      arrives, Suraksha Health checks the available sum insured at the time of
+      each approval. Restore is not a cash benefit and cannot be used for the
+      cumulative bonus or for add-ons.
+
+  - id: cashless_network
+    title: Cashless Network Hospitals and Pre-Authorisation
+    text: >-
+      Suraksha Health has 8,500+ network hospitals across India (fictional
+      figures) where treatment is cashless. The list is available in the
+      Suraksha Health app and on the website and is updated every month; a
+      hospital can leave the network, so the customer should confirm before
+      admission. For planned treatment, the customer or hospital must request
+      pre-authorisation at least 48 hours before admission by sending the
+      pre-auth form with the doctor's note and estimate. For emergencies, the
+      hospital sends the request within 24 hours of admission. The insurer
+      normally responds to a pre-authorisation request within 3 hours and
+      issues the final discharge approval within 2 hours of the final bill.
+      Pre-authorisation is permission to treat cashless; it is not a guarantee
+      of final payment, because the claim is still checked against policy
+      terms, waiting periods and exclusions. If cashless is refused, the
+      customer can pay and file for reimbursement.
+      If the customer is admitted to a non-network hospital, the claim is
+      handled as reimbursement and the customer should keep all original bills,
+      the discharge summary, investigation reports and the payment receipts. The
+      helpline works 24 hours a day, 7 days a week, and can suggest the nearest
+      network hospital. Customers should carry the e-card and a photo ID to the
+      hospital insurance desk at admission.
+
+  - id: day_care
+    title: Day Care Procedures
+    text: >-
+      Treatments that need less than 24 hours in hospital because of medical
+      advances are covered as day care procedures when taken in a hospital or
+      day care centre, with the doctor's advice. The policy lists 540 day care
+      procedures (fictional figure), including cataract surgery,
+      chemotherapy, radiotherapy, dialysis, lithotripsy, tonsillectomy and
+      angiography. Day care claims are paid under the sum insured like any
+      other hospitalisation, and no minimum 24-hour stay is needed. Some day
+      care procedures fall under the 24-month specific waiting period, such as
+      cataract and hernia repair. Treatment taken only for diagnosis, rest
+      cure, or an out-patient consultation is not a day care procedure.
+      Agents should say that most modern short procedures are covered, and
+      should check the procedure list before confirming a particular surgery.
+      For a day care claim the customer should keep the doctor's advice, the
+      hospital bill, the discharge summary and the procedure report. Pre-
+      authorisation rules are the same as for other cashless admissions, so
+      planned procedures need a request 48 hours before. New day care procedures
+      approved by the regulator are added to the list at the next renewal
+      without extra premium. The full list is on the Suraksha Health website.
+
+  - id: maternity
+    title: Maternity and Newborn Cover
+    text: >-
+      Maternity cover is an optional add-on to the Rs 10 lakh, Rs 15 lakh and
+      Rs 25 lakh plans and is not available on the Rs 5 lakh plan. It carries a
+      waiting period of 24 months from the start of the add-on. Once the
+      waiting period is over, normal delivery is covered up to Rs 50,000 and a
+      caesarean delivery up to Rs 75,000 per policy year, including pre- and
+      post-natal expenses for 30 days before and 60 days after delivery. A
+      newborn baby is covered from birth for the first 90 days under the
+      mother's cover and can then be added to the floater by paying the
+      additional premium. Complications of pregnancy are covered under the
+      main policy after the general waiting period. Voluntary termination,
+      infertility treatment and surrogacy are not covered. Agents should tell
+      customers who are planning a baby soon that the 24-month waiting period
+      starts only after the add-on is taken.
+      The maternity add-on has to be bought when the policy is first taken or at
+      a renewal, and the premium for it is quoted separately by age of the
+      mother, so agents should not quote a price from memory. The maternity
+      limits are within the sum insured and are not extra cover. Claims for
+      delivery are cashless at network hospitals with pre-authorisation. The
+      customer should declare any pregnancy before buying the add-on.
+
+  - id: co_pay_seniors
+    title: Co-Payment for Senior Members
+    text: >-
+      A co-payment is the share of each claim the customer pays and the insurer
+      does not. On Suraksha Family Shield Floater, members aged 61 to 70 have a
+      10% co-payment on every admissible claim and members above 70 have a 20%
+      co-payment. Members aged 60 or below have no co-payment. The co-payment
+      applies per claim, to the senior member's treatment only, and is
+      calculated after other policy limits such as room rent. It is built into
+      the premium shown on the premium table, which is why the family premium
+      with a 62-year-old parent is lower than it would be with no co-payment.
+      A customer may remove the co-payment on the Rs 15 lakh and Rs 25 lakh
+      plans by paying an additional premium, which is quoted at the time of
+      purchase. Agents must disclose the co-payment when a senior parent is
+      included in the floater.
+      For example, if a 66-year-old parent has an admissible claim of Rs 2 lakh,
+      the customer pays Rs 20,000 and the insurer pays Rs 1.8 lakh, subject to
+      the other limits. Younger members in the same floater are not affected,
+      and the co-payment on a senior member does not change the sum insured
+      available to the family. Customers should be told this clearly before the
+      premium is accepted, because it affects the amount paid at claim time.
+
+  - id: exclusions
+    title: Permanent Exclusions
+    text: >-
+      The policy does not pay for the following, whatever the plan: treatment
+      that is cosmetic or plastic surgery without a medical need; dental
+      treatment unless it follows an accident; hearing aids, spectacles and
+      contact lenses; weight loss surgery unless medically essential and
+      approved; injury from war, nuclear risk, self-inflicted harm, or
+      participation in hazardous sports and criminal acts; treatment for alcohol
+      or drug abuse; experimental or unproven treatment; and expenses that are
+      not medical, such as registration charges, gloves, masks and toiletries.
+      Hospitalisation that is only for diagnostic tests or check-ups, with no
+      treatment, is also excluded. Conditions during the 30-day initial waiting
+      period are not covered, except accidents. Agents should not tell the
+      customer that everything is covered, and should refer to the policy
+      document for the full exclusions list.
+      Treatment of a pre-existing disease is excluded until the 36-month waiting
+      period is completed, and the listed specific procedures are excluded for
+      24 months. Non-disclosure of a health condition at purchase can lead to
+      the claim being rejected or the policy being cancelled. A sample list of
+      non-payable consumables is given in the policy document. The customer has
+      the 30-day free-look period to read the exclusions and cancel if they are
+      not acceptable.
+
+  - id: portability
+    title: Portability from Another Insurer
+    text: >-
+      A customer who already has a health policy with another insurer can move
+      to Suraksha Health at renewal time, as long as the application is made at
+      least 30 days and not more than 60 days before the old policy expires.
+      The waiting periods the customer has already served on the old policy are
+      credited against the matching waiting periods here, but only up to the
+      sum insured of the old policy; any extra cover is subject to fresh waiting
+      periods. For example, a customer with a Rs 5 lakh policy for 2 years who
+      ports to the Rs 10 lakh plan receives 2 years' credit on the Rs 5 lakh
+      and fresh waiting periods on the extra Rs 5 lakh. The customer must give
+      the previous policy details and claim history, and Suraksha Health can
+      accept or decline after checking them. There must be no break in cover.
+      Agents must not promise acceptance before underwriting.
+      Portability does not change the premium rules: the premium is calculated
+      on the age of the oldest member and the sum insured chosen at the time of
+      porting, and a medical test may be needed for older members or for large
+      sum insured. Cumulative bonus earned on the old policy is credited up to
+      the old sum insured. The customer should not cancel the old policy until
+      the new policy is issued. Portability is not available during the grace
+      period.
+
+  - id: renewal_grace
+    title: Renewal and Grace Period
+    text: >-
+      The policy is renewed every year, and Suraksha Health sends renewal
+      reminders 45, 30 and 15 days before the due date by SMS and email. If the
+      renewal premium is not paid by the due date, there is a grace period of
+      30 days. Cover is suspended during the grace period, so no claim is paid
+      for treatment taken between the due date and the payment, but continuity
+      of the policy is kept and the waiting periods already served are not lost
+      if the premium is paid within 30 days. If the premium is paid after the
+      grace period, the policy lapses and it is treated as a new policy with
+      fresh waiting periods. The cumulative bonus of 10% of the sum insured for
+      every claim-free year, up to a maximum of 50%, is kept only on timely
+      renewal. Customers can switch on auto-renewal through UPI mandate or card
+      standing instruction. Premium rates can change only with regulatory
+      approval.
+      The grace period is for continuity only and is not extra cover. A claim
+      that arises during the grace period is not payable even if the premium is
+      paid later. Customers who want to change the sum insured can do so at
+      renewal, subject to underwriting, and the increased portion is treated as
+      new cover with fresh waiting periods. The renewal premium notice shows the
+      premium, the bonus earned and the due date.
+
+  - id: ambulance_domiciliary
+    title: Ambulance and Domiciliary Hospitalisation
+    text: >-
+      Road ambulance charges are covered up to Rs 2,500 per hospitalisation
+      when the customer is taken to a hospital in an emergency or is moved
+      between hospitals on the doctor's advice, and a receipt or bill from the
+      ambulance provider is needed. Air ambulance is not covered. Domiciliary
+      hospitalisation means treatment taken at home because the patient cannot
+      be moved to a hospital, or because no bed is available. It is covered
+      when the treatment would normally need hospital admission for more than
+      3 days and is advised by a doctor, up to 10% of the sum insured. Domiciliary
+      treatment is not covered for asthma, bronchitis, chronic nephritis,
+      arthritis, diabetes, hypertension and other chronic conditions managed at
+      home. Ayurveda and homeopathy admission is covered only in a recognised
+      hospital under the AYUSH benefit. Agents should confirm the reason for
+      home treatment before quoting this cover.
+      The ambulance cover is part of the hospitalisation claim and is not a
+      separate policy limit, so it is paid together with the hospital bill. For
+      a cashless claim the customer pays the ambulance charge first and claims
+      it with the main claim, unless the hospital has billed it. The domiciliary
+      claim needs the doctor's prescription, the treatment record and the bills,
+      and is always reimbursement, never cashless.
+
+  - id: claim_documents
+    title: Documents Needed for a Claim
+    text: >-
+      For a cashless claim the hospital needs the policy e-card, a photo ID,
+      the pre-authorisation form signed by the treating doctor, and the
+      doctor's note stating the diagnosis and the planned treatment. For a
+      reimbursement claim the customer submits the duly filled claim form, the
+      original hospital bills with a payment receipt, the discharge summary,
+      all investigation and pathology reports with the doctor's prescription,
+      pharmacy bills with the matching prescriptions, and a cancelled cheque or
+      bank proof for the payout. For an accident, a copy of the police report
+      or the medico-legal certificate is also needed. Documents can be
+      uploaded on the Suraksha Health app or portal, and the customer gets a
+      claim number straight away. The insurer may ask for more documents once,
+      within 7 days of receiving the file, and settles or rejects the claim
+      within 30 days of receiving the last document. Claims filed late can be
+      considered if the customer gives a genuine reason for the delay, but
+      agents must not promise that a late claim will be accepted.
+
+  - id: policy_changes
+    title: Policy Changes, Nominee and Cancellation
+    text: >-
+      The customer can change the correspondence address, mobile number and
+      email at any time through the app or by calling the helpline after OTP
+      verification. A nominee can be named or changed at any time during the
+      policy, and the nominee receives the claim amount if the policyholder
+      dies during the claim process. A member can be added to the floater only
+      at renewal, except for a newborn baby, a newly married spouse and a
+      newly adopted child, who can be added within 30 days of the event on
+      payment of the extra premium. Changes of name or date of birth need an
+      identity proof. The policy can be cancelled by the customer at any time:
+      within the 30-day free-look period the refund is as described in the
+      free-look section, and after that a short-period refund is paid on a
+      sliding scale, provided no claim has been made in the policy year. The
+      insurer can cancel only for fraud, misrepresentation or non-disclosure,
+      after giving written notice.
+
+troubleshooting:
+  - id: otp_not_received
+    title: OTP not received
+    triggers:
+      - otp nahi aa raha
+      - otp nahi aaya
+      - otp not received
+      - no otp
+      - sms nahi aaya
+      - ओटीपी नहीं आ रहा
+    steps:
+      - Ask if DND is active, signal is weak, or the registered SIM is in another phone.
+      - Wait 30 seconds and ask the customer to tap Resend OTP once.
+      - Offer UPI on the same payment link, which needs no SMS OTP.
+
+  - id: payment_link_expired
+    title: Payment link expired
+    triggers:
+      - link expire ho gaya
+      - link expired
+      - link open nahi ho raha
+      - link kaam nahi kar raha
+      - session timed out
+      - लिंक एक्सपायर हो गया
+    steps:
+      - Confirm the customer's mobile number and email address.
+      - Take permission again and send a fresh payment link valid for 30 minutes.
+      - Ask the customer to open the newest link directly in Chrome or Safari.
+
+  - id: upi_failed
+    title: UPI payment failed
+    triggers:
+      - upi fail ho gaya
+      - upi failed
+      - upi nahi ho raha
+      - payment declined
+      - upi pending
+      - यूपीआई फेल हो गया
+    steps:
+      - Ask the customer to check their bank's daily UPI limit and app connectivity.
+      - Try entering the UPI ID directly or switching to another UPI app.
+      - Offer card or netbanking on the same link; any debited failed payment auto-reverses in 2–3 working days.
+
+wrapup_fields:
+  - id: members_count
+    label: Members count
+    type: number
+  - id: members
+    label: Members covered
+    type: text
+  - id: eldest_age
+    label: Eldest member's age
+    type: number
+  - id: health_conditions
+    label: Health conditions (who, what, how long)
+    type: text
+  - id: sum_insured
+    label: Sum insured (INR)
+    type: number
+  - id: premium
+    label: Annual premium (INR/year)
+    type: number
+  - id: payment_status
+    label: Payment status
+    type: choice
+    choices:
+      - pending
+      - link_sent
+      - paid
+      - failed
+  - id: payment_mode
+    label: Payment mode
+    type: choice
+    choices:
+      - upi
+      - card
+      - netbanking
+  - id: callback_time
+    label: Callback time
+    type: text
+  - id: nominee
+    label: Nominee
+    type: text
+
+dispositions:
+  - sale_paid
+  - sale_link_sent
+  - callback
+  - not_interested
+  - wrong_number

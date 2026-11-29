@@ -1,0 +1,137 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "turns": [
+    {
+      "turn_id": "T1",
+      "speaker": "agent",
+      "start_ms": 0,
+      "end_ms": 6960
+    },
+    {
+      "turn_id": "T2",
+      "speaker": "customer",
+      "start_ms": 7360,
+      "end_ms": 10440
+    },
+    {
+      "turn_id": "T3",
+      "speaker": "agent",
+      "start_ms": 10840,
+      "end_ms": 14840
+    },
+    {
+      "turn_id": "T4",
+      "speaker": "customer",
+      "start_ms": 15240,
+      "end_ms": 16480
+    },
+    {
+      "turn_id": "T5",
+      "speaker": "agent",
+      "start_ms": 16880,
+      "end_ms": 20800
+    },
+    {
+      "turn_id": "T6",
+      "speaker": "customer",
+      "start_ms": 21200,
+      "end_ms": 25040
+    },
+    {
+      "turn_id": "T7",
+      "speaker": "agent",
+      "start_ms": 25500,
+      "end_ms": 28940
+    },
+    {
+      "turn_id": "T8",
+      "speaker": "customer",
+      "start_ms": 29340,
+      "end_ms": 34300
+    },
+    {
+      "turn_id": "T9",
+      "speaker": "agent",
+      "start_ms": 35500,
+      "end_ms": 41700
+    },
+    {
+      "turn_id": "T10",
+      "speaker": "customer",
+      "start_ms": 42100,
+      "end_ms": 43460
+    },
+    {
+      "turn_id": "T11",
+      "speaker": "agent",
+      "start_ms": 43860,
+      "end_ms": 48980
+    },
+    {
+      "turn_id": "T12",
+      "speaker": "customer",
+      "start_ms": 49380,
+      "end_ms": 53900
+    },
+    {
+      "turn_id": "T13",
+      "speaker": "agent",
+      "start_ms": 54300,
+      "end_ms": 63460
+    },
+    {
+      "turn_id": "T14",
+      "speaker": "agent",
+      "start_ms": 63860,
+      "end_ms": 67700
+    },
+    {
+      "turn_id": "T15",
+      "speaker": "agent",
+      "start_ms": 68100,
+      "end_ms": 74340
+    },
+    {
+      "turn_id": "T16",
+      "speaker": "customer",
+      "start_ms": 74740,
+      "end_ms": 77420
+    },
+    {
+      "turn_id": "T17",
+      "speaker": "agent",
+      "start_ms": 77820,
+      "end_ms": 83460
+    },
+    {
+      "turn_id": "T18",
+      "speaker": "customer",
+      "start_ms": 83860,
+      "end_ms": 85100
+    },
+    {
+      "turn_id": "T19",
+      "speaker": "customer",
+      "start_ms": 90000,
+      "end_ms": 92480
+    },
+    {
+      "turn_id": "T20",
+      "speaker": "agent",
+      "start_ms": 94500,
+      "end_ms": 99460
+    },
+    {
+      "turn_id": "T21",
+      "speaker": "customer",
+      "start_ms": 104000,
+      "end_ms": 105840
+    },
+    {
+      "turn_id": "T22",
+      "speaker": "agent",
+      "start_ms": 107000,
+      "end_ms": 111080
+    }
+  ]
+}
