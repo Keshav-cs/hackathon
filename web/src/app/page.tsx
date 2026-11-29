@@ -2,8 +2,8 @@
 
 import React, { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { AgentLogin } from "@/components/AgentLogin";
 import { AgentScreen } from "@/components/AgentScreen";
+import { Home } from "@/components/Home";
 
 function HomeRouter() {
   const searchParams = useSearchParams();
@@ -11,8 +11,8 @@ function HomeRouter() {
   if (searchParams.get("fake") === "1" || searchParams.get("room")) {
     return <AgentScreen />;
   }
-  // The default screen is the agent sign-in, pre-filled, which goes straight to the agent screen.
-  return <AgentLogin />;
+  // The home screen explains the product and works with no keys; the agent sign-in lives at /login.
+  return <Home />;
 }
 
 export default function HomePage() {

@@ -2,7 +2,7 @@
 
 The product is called Wiser. Code, services (`rta-gateway`, `rta-web`), API paths and the QA contract keep the name RTA; do not rename them. User-facing text says Wiser.
 
-A live prompter for insurance tele-sales agents. It listens to both sides of a call, then shows the call stage, a must-say compliance checklist, objection responses, the next question, KB answers and auto-filled wrap-up fields. Finished calls are handed to QA Intelligence (`../quality_assurance_agent`) for scoring. It is being built for the Google Startup Buildathon city round on 21 Nov 2026, so it runs on Gemini and Cloud Run.
+A live prompter for insurance tele-sales agents. It listens to both sides of a call, then shows the call stage, a must-say compliance checklist, objection responses, the next question, KB answers and auto-filled wrap-up fields. Finished calls are handed to QA Intelligence (`../quality_assurance_agent`) for scoring. This repo is the Wispr voice-first hackathon (Round 2, theme: Healthcare access) entry: "buy health insurance by talking, not by filling a form". It must start with `docker compose up` and no keys (the recorded demo at `/agent?fake=1` needs none). It runs on Gemini and Cloud Run.
 
 ## Read first
 - `docs/contracts.md`: the agreement between the lanes. `gateway/schemas.py` is its code version and wins on conflict. Change them only on purpose, and update both.

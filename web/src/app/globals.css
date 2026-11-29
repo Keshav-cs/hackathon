@@ -3000,6 +3000,55 @@ button:disabled {
   color: var(--fl-accent-text);
 }
 
+/* Voice ask: speak the question instead of typing it. */
+.fl-ask--listening {
+  border-color: var(--fl-say-label);
+}
+
+.fl-ask-mic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--fl-accent-soft);
+  color: var(--fl-accent-text);
+  cursor: pointer;
+}
+
+.fl-ask--listening .fl-ask-mic {
+  background: var(--fl-say-label);
+  color: #fff;
+  animation: fl-mic-pulse 1.2s ease-in-out infinite;
+}
+
+.fl-ask-mic:focus-visible {
+  outline: 2px solid var(--fl-say-label);
+  outline-offset: 2px;
+}
+
+.fl-ask-mic:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fl-ask-error {
+  margin: 6px 2px 0;
+  font-size: var(--fs-xs);
+  color: var(--fl-muted);
+}
+
+@keyframes fl-mic-pulse {
+  50% { box-shadow: 0 0 0 4px var(--fl-accent-soft); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-ask--listening .fl-ask-mic { animation: none; }
+}
+
 .fl-foot {
   display: flex;
   align-items: center;

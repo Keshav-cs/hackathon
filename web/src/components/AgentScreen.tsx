@@ -338,10 +338,12 @@ export function AgentScreen() {
   // Agent microphone: streams while a live call is connected. Muted frames are dropped; during a full
   // replay the WAV supplies the agent channel, so the mic is not sent either.
   const [micMuted, setMicMuted] = React.useState(false);
+  // While the agent asks the knowledge base by voice, the call mic is muted: the customer must not hear the question.
+  const [voiceAsking, setVoiceAsking] = React.useState(false);
   const fullReplayRef = React.useRef(false);
   const agentMic = useAgentMic({
     enabled: !isFakeMode && wsState === "open" && state.callStatus === "connected",
-    muted: micMuted,
+    muted: micMuted || voiceAsking,
     skip: () => fullReplayRef.current,
     send: (pcm) => {
       wsClientRef.current?.sendBinary(pcm);
@@ -414,6 +416,22 @@ export function AgentScreen() {
   const handleAsk = (question: string) => {
     sendCommand({ type: "ask", question });
     dispatch({ type: "local_ask_sent", question });
+    if (isFakeMode) {
+      // The recorded call has no gateway to answer, so say so instead of "Looking it up…" forever.
+      const t_ms = Math.round(elapsedMsRef.current);
+      window.setTimeout(() => {
+        dispatch({
+          type: "server_event",
+          event: {
+            t_ms,
+            type: "ask_answer",
+            question,
+            answer: "Heard you. In the recorded demo there is no live knowledge base: start a live call (needs a Gemini key) to get the answer with its source.",
+            source: null,
+          },
+        });
+      }, 600);
+    }
   };
 
   const handleSaveWrapup = (payload: {
@@ -637,6 +655,7 @@ export function AgentScreen() {
         onTextSizeChange={setTextSize}
         onPromptAction={handlePromptAction}
         onAsk={handleAsk}
+        onVoiceAskListening={setVoiceAsking}
         onRateAskAnswer={(rating) => {
           const answer = state.latestAskAnswer;
           if (answer) sendCommand({ type: "feedback", prompt_id: `ask-${answer.t_ms}`, rating });

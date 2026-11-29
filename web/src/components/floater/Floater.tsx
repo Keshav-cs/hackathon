@@ -61,6 +61,8 @@ interface FloaterProps {
   onTextSizeChange: (s: TextSize) => void;
   onPromptAction: (promptId: string, action: PromptActionType) => void;
   onAsk: (question: string) => void;
+  /** Voice ask is listening (the agent screen mutes the call mic meanwhile). */
+  onVoiceAskListening?: (on: boolean) => void;
   onRateAskAnswer: (rating: FeedbackRating) => void;
   onSaveWrapup: (payload: {
     fields: Record<string, unknown>;
@@ -682,7 +684,7 @@ function FloaterInner(props: FloaterProps) {
             </button>
           </div>
           <div className="fl-ask-wrap">
-            <AskInput ref={askRef} lang={lang} onAsk={props.onAsk} disabled={ended} />
+            <AskInput ref={askRef} lang={lang} onAsk={props.onAsk} onVoiceListening={props.onVoiceAskListening} disabled={ended} />
           </div>
           <div className="fl-foot">
             <span className="fl-foot-ok">{latencyText}</span>
@@ -710,7 +712,7 @@ function FloaterInner(props: FloaterProps) {
             )}
           </div>
           <div className="fl-ask-wrap">
-            <AskInput ref={askRef} lang={lang} onAsk={props.onAsk} disabled={ended} />
+            <AskInput ref={askRef} lang={lang} onAsk={props.onAsk} onVoiceListening={props.onVoiceAskListening} disabled={ended} />
           </div>
         </>
       )}

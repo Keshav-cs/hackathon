@@ -13,6 +13,7 @@ import {
   HelpCircle,
   Lock,
   MessageSquareWarning,
+  Mic,
   PanelRight,
   Pencil,
   Minus,
@@ -28,6 +29,7 @@ import {
 } from "lucide-react";
 import { ActivePrompt, PromptHistoryItem } from "@/lib/callReducer";
 import { WiserMark } from "../brand";
+import { useVoiceAsk } from "@/lib/voiceAsk";
 import {
   CHECKLIST_META,
   EvAskAnswer,
@@ -851,13 +853,24 @@ export function ListeningLine(props: { text: string }) {
 
 /* ------------------------------------------------------------------ Ask input */
 
-export const AskInput = React.forwardRef<HTMLInputElement, { lang: FloaterLang; disabled?: boolean; onAsk: (q: string) => void }>(
-  function AskInput(props, ref) {
-    const t = strings(props.lang);
-    const [q, setQ] = React.useState("");
-    return (
+export const AskInput = React.forwardRef<
+  HTMLInputElement,
+  {
+    lang: FloaterLang;
+    disabled?: boolean;
+    onAsk: (q: string) => void;
+    /** Voice ask is listening: the caller mutes the call mic meanwhile, so the customer never hears the question. */
+    onVoiceListening?: (on: boolean) => void;
+  }
+>(function AskInput(props, ref) {
+  const t = strings(props.lang);
+  const [q, setQ] = React.useState("");
+  const voice = useVoiceAsk({ lang: props.lang, onQuestion: props.onAsk, onListeningChange: props.onVoiceListening });
+  const micLabel = voice.listening ? t.voiceAskStop : t.voiceAsk;
+  return (
+    <>
       <form
-        className="fl-ask"
+        className={`fl-ask${voice.listening ? " fl-ask--listening" : ""}`}
         onSubmit={(e) => {
           e.preventDefault();
           const v = q.trim();
@@ -869,18 +882,38 @@ export const AskInput = React.forwardRef<HTMLInputElement, { lang: FloaterLang; 
         <Search size={15} aria-hidden="true" />
         <input
           ref={ref}
-          value={q}
+          value={voice.listening ? voice.partial : q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder={t.ask}
+          placeholder={voice.listening ? t.voiceListening : t.ask}
           aria-label={t.ask}
           disabled={props.disabled}
+          readOnly={voice.listening}
           data-testid="ask-input"
         />
+        {voice.supported && (
+          <button
+            type="button"
+            className="fl-ask-mic"
+            onClick={voice.toggle}
+            disabled={props.disabled}
+            aria-pressed={voice.listening}
+            aria-label={micLabel}
+            title={micLabel}
+            data-testid="ask-mic"
+          >
+            {voice.listening ? <Square size={13} aria-hidden="true" /> : <Mic size={15} aria-hidden="true" />}
+          </button>
+        )}
         <kbd aria-hidden="true">/</kbd>
       </form>
-    );
-  }
-);
+      {voice.error && (
+        <p className="fl-ask-error" role="alert" data-testid="ask-mic-error">
+          {voice.error}
+        </p>
+      )}
+    </>
+  );
+});
 
 /* ------------------------------------------------------------------ Pill and edge tab */
 
