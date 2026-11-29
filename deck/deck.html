@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wiser by NautAI — Pitch deck</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root { --ink:#13203b; --ink2:#3e4a63; --muted:#6b7487; --accent:#c2410c; --paper:#faf8f5; --line:#e4dfd6; --soft:#f1ece4; --navy:#13203b; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:#fff; }
+  body { font-family: "Segoe UI", Inter, Arial, sans-serif; color:var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width:1280px; height:720px; padding:56px 72px; background:var(--paper); page-break-after:always; break-after:page; position:relative; overflow:hidden; }
+  .slide:last-child { page-break-after:auto; break-after:auto; }
+  .kicker { font-size:15px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:0 0 10px; }
+  h1 { font-size:42px; line-height:1.12; margin:0 0 22px; letter-spacing:-.01em; }
+  h2 { font-size:21px; margin:0 0 8px; }
+  p, li, td, th { font-size:19px; line-height:1.45; color:var(--ink2); }
+  ul { margin:0; padding-left:24px; } li { margin:0 0 9px; }
+  b, strong { color:var(--ink); }
+  .foot { position:absolute; left:72px; right:72px; bottom:24px; display:flex; justify-content:space-between; font-size:13px; color:var(--muted); }
+  .cols { display:grid; gap:22px; } .c2 { grid-template-columns:1fr 1fr; } .c3 { grid-template-columns:1fr 1fr 1fr; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; }
+  .card p, .card li { font-size:17px; }
+  .num { font-size:40px; font-weight:800; color:var(--accent); line-height:1; margin-bottom:6px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); }
+  th { text-align:left; font-size:15px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); background:var(--soft); padding:9px 12px; }
+  td { font-size:15.5px; padding:9px 12px; border-top:1px solid var(--line); vertical-align:top; line-height:1.35; }
+  .title { background:var(--navy); color:#f5f1ea; display:flex; flex-direction:column; justify-content:center; }
+  .title h1 { color:#f5f1ea; font-size:58px; max-width:1000px; }
+  .title p { color:#c9d1e0; font-size:22px; max-width:960px; }
+  .title .kicker { color:#f0915f; }
+  .title .foot { color:#8f9ab0; }
+  .note { font-size:14px; color:var(--muted); margin-top:14px; }
+  .flow { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .flow .card h2 { color:var(--accent); }
+  ul.rows { list-style:none; padding:0; margin:0; }
+  ul.rows li { background:#fff; border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:10px; padding:9px 14px; margin:0 0 8px; font-size:16px; line-height:1.38; }
+  ul.rows .lab { font-weight:700; color:var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide title">
+  <p class="kicker">Wispr voice-first hackathon · Round 2 · Theme: Healthcare access</p>
+  <h1>Wiser: buy health insurance by talking, not by filling a form.</h1>
+  <p>The customer speaks in Hindi, English or both. A tele-sales agent is guided live on what to say. The insurance application fills itself from the conversation.</p>
+  <p style="margin-top:26px">Team NautAI · Code: github.com/Keshav-cs/hackathon · Runs with <b style="color:#fff">docker compose up</b>, no keys needed</p>
+  <div class="foot"><span>Wiser by NautAI</span><span>Suraksha Health in the demo is a fictional insurer; all demo data is invented.</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <p class="kicker">01 · Problem</p>
+  <h1>Buying health insurance in India still means filling a form, and most people never finish it</h1>
+  <div class="cols c2">
+    <div class="card">
+      <h2>For the customer</h2>
+      <ul>
+        <li>Online quote forms are long, in English, and full of terms like sum insured, pre-existing disease and waiting period.</li>
+        <li>People who start the form drop off. The insurer then calls them back, and the whole application is collected again over the phone.</li>
+        <li>About 30% of Indians, around 40 crore people, have no health cover at all (NITI Aayog, "the missing middle", 2021). Many of them are more comfortable speaking Hindi or their own language than typing English.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>For the agent on that call</h2>
+      <ul>
+        <li>The agent listens, types the application, follows a script and remembers the disclosures the regulator requires, all at once.</li>
+        <li>Fields are missed, objections go unanswered, and the wrap-up is typed after the call.</li>
+        <li>Only about 2–3% of sales calls are ever checked, days later. A wrong promise ("claim 100% approve hoga") becomes a mis-selling complaint.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Sources: NITI Aayog, Health Insurance for India's Missing Middle (Oct 2021); IRDAI telemarketing guidelines; industry QA sampling practice</span><span>2</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <p class="kicker">02 · Solution</p>
+  <h1>Wiser turns the form into a conversation</h1>
+  <div class="flow">
+    <div class="card"><h2>1. The customer just talks</h2><p>On a normal phone call or a browser link, in Hindi, English or Hinglish. No form, no typing, no app to install.</p></div>
+    <div class="card"><h2>2. The agent hears what to say</h2><p>Wiser listens to both sides live. It shows the call stage, the next question, the answer to each objection and the must-say disclosures, ticking them off as they are said. It alerts the moment a mis-selling line is spoken. The agent can ask the knowledge base by voice; the customer does not hear it.</p></div>
+    <div class="card"><h2>3. The application fills itself</h2><p>Members, ages, health conditions, sum insured, nominee, payment mode and callback time are filled from what was said, each with the line that filled it. The agent checks and approves. The call is then sent for quality scoring.</p></div>
+  </div>
+  <p style="margin-top:22px"><b>The main task, completing a health-insurance application, is done entirely by speaking.</b> The agent stays in charge: Wiser only suggests, and nothing is saved without the agent's approval and the customer's recorded consent.</p>
+  <div class="foot"><span>Wiser by NautAI</span><span>3</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <p class="kicker">03 · Voice-first</p>
+  <h1>What used to be typed or tapped is now spoken</h1>
+  <ul class="rows">
+<li><b>Customer applies for health cover</b>. <span class="lab">Today (typing, tapping):</span> Long online form in English; many drop off. <span class="lab">With Wiser (speaking):</span> Talks on a call in Hindi or Hinglish.</li>
+<li><b>Agent fills the application</b>. <span class="lab">Today (typing, tapping):</span> Types while listening; fields missed. <span class="lab">With Wiser (speaking):</span> Fields fill from the conversation, with the quote that filled each one; agent approves.</li>
+<li><b>Agent checks a policy rule mid-call</b>. <span class="lab">Today (typing, tapping):</span> Searches a PDF or asks a supervisor; customer waits. <span class="lab">With Wiser (speaking):</span> Asks the knowledge base by voice; answer arrives with its source section and a verified quote.</li>
+<li><b>Mandatory disclosures</b>. <span class="lab">Today (typing, tapping):</span> Read from a script; checked later on 2–3% of calls. <span class="lab">With Wiser (speaking):</span> Ticked live as they are said; alert on a wrong promise.</li>
+<li><b>Wrap-up and disposition</b>. <span class="lab">Today (typing, tapping):</span> Typed after every call. <span class="lab">With Wiser (speaking):</span> Drafted from the call; agent reviews and saves.</li>
+</ul>
+  <p class="note">Languages in the prototype: Hindi, English and Hinglish (code-switched) for speech; the prompter itself switches between English and Hindi (Devanagari).</p>
+  <div class="foot"><span>Wiser by NautAI</span><span>4</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <p class="kicker">04 · Working prototype</p>
+  <h1>What works today, end to end</h1>
+  <div class="cols c2">
+    <div class="card">
+      <h2>The core flow</h2>
+      <ul>
+        <li>Two live audio channels (agent and customer) over WebSocket, from a browser link or a phone call (Twilio bridge).</li>
+        <li>Live Hinglish transcription per speaker with Gemini.</li>
+        <li>Rules engine: instant checklist ticks and mis-selling alerts, even if the model is slow or down.</li>
+        <li>Turn engine: call stage, next question, objection prompts and form fields, as schema-checked output.</li>
+        <li>Knowledge-base answers by voice or text, citing one section, with the quote verified word for word.</li>
+        <li>Wrap-up draft, consent check, agent approval, hand-off to QA scoring.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Try it yourself</h2>
+      <ul>
+        <li><b>docker compose up --build</b>, then open localhost:3000. No .env and no keys needed.</li>
+        <li><b>Play the recorded Hinglish call</b>: the full flow runs in the browser, with the call audio.</li>
+        <li><b>Start a live call</b>: add a Gemini key to .env, sign in (pre-filled), open the customer link on a second device, and talk.</li>
+        <li>273 automated tests on the gateway; a CI job starts the app with docker compose on a clean machine.</li>
+      </ul>
+      <p class="note">Built during Round 2: one-command keyless start, the Healthcare-access home screen with a "key not set" check, voice ask for the agent, CI, this deck.</p>
+    </div>
+  </div>
+  <div class="foot"><span>github.com/Keshav-cs/hackathon</span><span>5</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <p class="kicker">05 · Who it is for</p>
+  <h1>Two people speak on every call; both gain</h1>
+  <div class="cols c3">
+    <div class="card"><div class="num">~40 crore</div><h2>Customers without health cover</h2><p>The "missing middle": too well-off for government schemes, not covered by an employer. Reached by insurers through phone sales in Hindi and regional languages. With Wiser they buy by talking.</p></div>
+    <div class="card"><div class="num">3.9 lakh</div><h2>BFSI contact-centre seats</h2><p>About 28% of India's 14 lakh contact-centre seats sell or service banking, financial services and insurance. Each seat is an agent who today types forms during calls. They are our daily users.</p></div>
+    <div class="card"><div class="num">₹1,411 Cr</div><h2>A year, BFSI seats alone</h2><p>At about ₹3,000 per seat per month. All contact-centre seats in India: about ₹5,040 Cr a year. First target: health-insurance sales desks, then loans, cards and collections.</p></div>
+  </div>
+  <p style="margin-top:20px"><b>Who pays:</b> insurers and the BPOs that run their call floors, priced per agent seat. <b>Who benefits:</b> the customer (no form, own language, correct information), the agent (more selling time, fewer misses) and the insurer (more completed applications, proof of compliance).</p>
+  <div class="foot"><span>Sources: NITI Aayog (2021); contact-centre seat estimates from Wisemonk and Research and Markets; our draft pricing</span><span>6</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <p class="kicker">06 · How it is built</p>
+  <h1>A small, swappable stack</h1>
+  <ul class="rows">
+<li><b>Voice in</b>. <span class="lab">What we use:</span> Browser mic (agent and customer pages); phone calls through Twilio Media Streams. <span class="lab">Why:</span> Customers need nothing but a phone.</li>
+<li><b>Speech to text</b>. <span class="lab">What we use:</span> Gemini Transcribe Live, one stream per speaker. <span class="lab">Why:</span> Handles Hindi-English code-switching on a live call.</li>
+<li><b>Understanding</b>. <span class="lab">What we use:</span> Rules engine first; Gemini 3.5 Flash-Lite turn engine with structured output. <span class="lab">Why:</span> Rules are instant and free; the model adds stage, prompts and form fields.</li>
+<li><b>Knowledge answers</b>. <span class="lab">What we use:</span> Gemini Flash with the campaign knowledge base cached in context. <span class="lab">Why:</span> Every answer cites a section; quotes are verified.</li>
+<li><b>Voice ask (agent)</b>. <span class="lab">What we use:</span> Browser speech recognition, hi-IN and en-IN. <span class="lab">Why:</span> No key, no extra cost; call mic muted while asking.</li>
+<li><b>App</b>. <span class="lab">What we use:</span> Python FastAPI gateway, Next.js web, Docker; Google Cloud Run in Mumbai. <span class="lab">Why:</span> Starts anywhere with docker compose; Indian data region in production.</li>
+</ul>
+  <p class="note">Models are chosen by environment variables (STT_MODEL, TURN_MODEL, ASK_MODEL), so a model can be swapped without a code change.</p>
+  <div class="foot"><span>Wiser by NautAI</span><span>7</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <p class="kicker">07 · What it depends on</p>
+  <h1>Every dependency has a fallback</h1>
+  <ul class="rows">
+<li><b>Gemini speech-to-text</b>. <span class="lab">Risk:</span> Per-minute cost at 100% of calls; model retirement; regional availability. <span class="lab">If it gets costly or stops working:</span> Swap the model by env var. Move routine traffic to self-hosted open Indic speech models (for example AI4Bharat) on our own GPUs. The recorded-call replay keeps demos and tests running with no model.</li>
+<li><b>Gemini turn engine</b>. <span class="lab">Risk:</span> Latency spikes, quota, price changes. <span class="lab">If it gets costly or stops working:</span> The rules engine keeps the checklist and mis-selling alerts working with no model; prompts fall back to rules after a 4-second deadline. Smaller open models (Gemma) are being evaluated for routine turns.</li>
+<li><b>Gemini knowledge answers</b>. <span class="lab">Risk:</span> Cost per question. <span class="lab">If it gets costly or stops working:</span> KB cached in context; per-call ask limits; if it fails the agent sees "Not in the knowledge base", never an invented answer.</li>
+<li><b>Browser speech (voice ask)</b>. <span class="lab">Risk:</span> Works in Chrome and Edge, not Firefox. <span class="lab">If it gets costly or stops working:</span> The button hides where unsupported and the agent types; the same question can go through our own speech-to-text instead.</li>
+<li><b>Twilio telephony</b>. <span class="lab">Risk:</span> Cost per minute; Indian number rules. <span class="lab">If it gets costly or stops working:</span> Browser customer link needs no telephony; production uses the BPO's own dialer (Exotel, Ozonetel and similar) through the same audio stream.</li>
+<li><b>Google Cloud Run</b>. <span class="lab">Risk:</span> Hosting cost, vendor lock-in. <span class="lab">If it gets costly or stops working:</span> Plain Docker images; runs on any cloud or on-premise for banks that require it.</li>
+</ul>
+  <div class="foot"><span>Wiser by NautAI</span><span>8</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <p class="kicker">08 · Cost</p>
+  <h1>Priced per seat, built to stay cheap</h1>
+  <div class="cols c2">
+    <div class="card">
+      <h2>Draft pricing, per agent seat per month</h2>
+      <ul>
+        <li><b>Starter ₹2,900</b>: small BPOs, 10–100 seats</li>
+        <li><b>Growth ₹3,600</b>: 100–1,000 seats</li>
+        <li><b>Enterprise ₹4,200+</b>: large BPOs, banks and insurers</li>
+        <li>Base-case cost about <b>₹1,380 per seat</b> at 1,000 seats with self-hosted speech models: about 62% gross margin on Growth.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>How we keep the model bill down</h2>
+      <ul>
+        <li>Rules run first; the model is called only for turns that need it.</li>
+        <li>The cheapest model that works (Flash-Lite) for live turns; bigger models only for questions.</li>
+        <li>Knowledge base cached once per process instead of sent on every question.</li>
+        <li>Every model call is logged with tokens and estimated cost in rupees, so cost per call is visible from day one.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Draft prices; cost excludes team and fixed costs.</p>
+  <div class="foot"><span>Wiser by NautAI</span><span>9</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <p class="kicker">09 · Launch plan</p>
+  <h1>First users through the call floors we already work with</h1>
+  <ul class="rows">
+<li><b>Month 1</b>. <span class="lab">What we do:</span> Pilot one health-insurance desk of 10–20 agents at a BPO partner we already work with on post-call quality. Browser softphone, one campaign, Hindi and English. <span class="lab">How we measure it:</span> Applications completed per call, fields filled correctly, disclosures missed, agent minutes saved on wrap-up.</li>
+<li><b>Months 2–3</b>. <span class="lab">What we do:</span> Paid proof of concept: connect to the BPO's dialer, run on all calls of the campaign, add the insurer's real knowledge base. <span class="lab">How we measure it:</span> Conversion versus a control group; mis-selling alerts per 100 calls.</li>
+<li><b>Months 4–12</b>. <span class="lab">What we do:</span> More languages (Tamil, Bengali, Marathi, Telugu); more products (loans, credit cards, collections); more BPOs through partner referrals. <span class="lab">How we measure it:</span> Seats live; net revenue retention.</li>
+<li><b>Year 2</b>. <span class="lab">What we do:</span> Ship inside dialer platforms so any call centre on them can switch Wiser on. <span class="lab">How we measure it:</span> Seats sold through dialer partners.</li>
+</ul>
+  <p style="margin-top:16px"><b>Why this works:</b> one BPO serves many insurers, so one partner opens many campaigns. Our post-call quality product already gives us the relationships and the call data to tune prompts.</p>
+  <div class="foot"><span>Wiser by NautAI</span><span>10</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <p class="kicker">10 · Trust</p>
+  <h1>Safe by design for regulated selling</h1>
+  <div class="cols c3">
+    <div class="card"><h2>The agent decides</h2><p>Wiser suggests; the agent approves every field and the wrap-up. Model output is schema-checked and can only pick from approved prompts. It never takes an action by itself.</p></div>
+    <div class="card"><h2>Consent and audit</h2><p>The recording disclosure and the customer's consent are checked on the call, and the wrap-up cannot be saved without them. Every prompt shown and used is logged per call.</p></div>
+    <div class="card"><h2>Data stays protected</h2><p>Keys stay on the server, never in the browser. Agent and customer links carry short-lived tokens. Transcripts are treated as untrusted input to the model. Production runs in India (Mumbai region), ready for DPDP duties from 13 May 2027.</p></div>
+  </div>
+  <div class="foot"><span>Wiser by NautAI</span><span>11</span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <p class="kicker">11 · Team and next</p>
+  <h1>NautAI: we already work inside BFSI call floors</h1>
+  <div class="cols c3">
+    <div class="card"><h2>Madhusudan Baldua</h2><p>Data and AI. Data scientist, MTech, IISc Bangalore.</p></div>
+    <div class="card"><h2>Deepankar Sharma</h2><p>Sales and clients. Senior analyst, data services.</p></div>
+    <div class="card"><h2>Keshav Lakhotia</h2><p>Engineering. Software engineer, 6 years of experience.</p></div>
+  </div>
+  <h2 style="margin-top:26px">For the finale we will build</h2>
+  <ul>
+    <li>The customer side in more languages, starting with Tamil and Bengali, and a customer read-back: Wiser reads the filled application back to the customer by voice for a spoken "haan, sahi hai" confirmation.</li>
+    <li>A dialer connection so a real call floor can run Wiser on every call.</li>
+    <li>Results from the first pilot desk: completed applications and disclosures missed, before and after.</li>
+  </ul>
+  <div class="foot"><span>github.com/Keshav-cs/hackathon</span><span>12</span></div>
+</section>
+
+</body>
+</html>
