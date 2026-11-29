@@ -1,0 +1,49 @@
+# Wiser: health insurance sold by voice, with a live prompter for the agent.
+#
+#   docker compose up --build
+#   open http://localhost:3000
+#
+# Starts with no .env and no keys: the home screen opens, and "Play the recorded call" runs the full flow
+# (Hinglish call -> prompts, checklist, application filled from speech, wrap-up, QA hand-off) without Gemini.
+# Live calls need a Gemini key: copy .env.example to .env and set GEMINI_API_KEY, then `docker compose up --build`.
+
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      WEB_ORIGINS: "http://localhost:3000,http://127.0.0.1:3000"
+      # Gemini (optional). Empty = the gateway runs, reports "key not set", and live calls are disabled.
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_BACKEND: "${GEMINI_BACKEND:-}"
+      GCP_PROJECT: "${GCP_PROJECT:-}"
+      GCP_LOCATION: "${GCP_LOCATION:-global}"
+      STT_MODEL: "${STT_MODEL:-gemini-3.5-transcribe-live}"
+      TURN_MODEL: "${TURN_MODEL:-gemini-3.5-flash-lite}"
+      ASK_MODEL: "${ASK_MODEL:-gemini-3.8-flash}"
+      # Local demo sign-in. Not secrets: the sign-in screen shows them pre-filled.
+      RTA_DEMO_AGENT_ID: "${RTA_DEMO_AGENT_ID:-rahul.sharma}"
+      RTA_DEMO_AGENT_PASSWORD: "${RTA_DEMO_AGENT_PASSWORD:-wiser-demo}"
+      # Empty = a random per-process secret (fine locally).
+      RTA_JWT_SECRET: "${RTA_JWT_SECRET:-}"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+      args:
+        # The browser talks to the gateway on the host's port 8080.
+        NEXT_PUBLIC_GATEWAY_URL: "${PUBLIC_GATEWAY_URL:-http://localhost:8080}"
+        NEXT_PUBLIC_DEMO_AGENT_ID: "${RTA_DEMO_AGENT_ID:-rahul.sharma}"
+        NEXT_PUBLIC_DEMO_AGENT_PASSWORD: "${RTA_DEMO_AGENT_PASSWORD:-wiser-demo}"
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+    depends_on:
+      - gateway
+    restart: unless-stopped

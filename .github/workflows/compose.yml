@@ -1,0 +1,49 @@
+# The judges start the app with `docker compose up` and no keys. This does the same on a clean machine.
+name: compose-up
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: No .env present
+        run: test ! -f .env
+      - name: docker compose up (no keys)
+        run: docker compose up --build -d
+      - name: Gateway answers and reports no Gemini key
+        run: |
+          for i in $(seq 1 60); do curl -fsS http://localhost:8080/healthz && break; sleep 2; done
+          curl -fsS http://localhost:8080/healthz | tee health.json
+          grep -q '"llm":false' health.json
+      - name: Web shows the home screen on port 3000
+        run: |
+          for i in $(seq 1 60); do curl -fsS -o home.html http://localhost:3000/ && break; sleep 2; done
+          grep -q "Wiser" home.html
+          curl -fsS -o /dev/null http://localhost:3000/agent?fake=1
+          curl -fsS -o /dev/null http://localhost:3000/events.supported.jsonl
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs --no-color | tail -200
+      - name: Down
+        if: always()
+        run: docker compose down
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e . pytest pytest-asyncio
+      - run: python -m pytest -q

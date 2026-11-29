@@ -123,7 +123,16 @@ def _bearer(request: Request, room_id: str, role: str = "agent") -> None:
 
 @app.get("/healthz")
 async def healthz():
-    return {"ok": True, "rooms": len(rooms)}
+    """Liveness plus what this gateway can do, so the home screen can say "Gemini key not set" instead of failing.
+    Booleans only: never a key or any config value."""
+    s = get_settings()
+    return {
+        "ok": True,
+        "rooms": len(rooms),
+        "llm": s.has_llm_credentials,
+        "phone": s.phone_enabled,
+        "demo_login": bool(os.environ.get("RTA_DEMO_AGENT_ID") and os.environ.get("RTA_DEMO_AGENT_PASSWORD")),
+    }
 
 
 def _client_ip(request: Request) -> str:
