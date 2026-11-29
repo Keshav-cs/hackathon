@@ -9,7 +9,7 @@
 | 1d | 300+ lines of our own code written during the hackathon | Done, listed in the README | README "Built during this hackathon" |
 | 2 | YouTube demo, 3:00 or less, public or unlisted | To do: record and upload | `docs/video-script.md` |
 | 3 | Pitch deck PDF (30 pages or fewer, 10 MB or less, text readable) | Done: 12 pages | `deck/Wiser-NautAI-pitch.pdf` |
-| 4 | Live link (optional bonus) | See below | |
+| 4 | Live link (optional bonus) | Done: same commit as the repo, Gemini on, no login for the home screen | https://rta-web-ljjdhbqxfq-el.a.run.app |
 
 Before clicking Submit
 1. Ask a teammate to run `git clone https://github.com/Keshav-cs/hackathon && cd hackathon && docker compose up --build` and open http://localhost:3000.
