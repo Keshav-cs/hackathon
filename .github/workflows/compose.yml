@@ -22,8 +22,8 @@ jobs:
         run: docker compose up --build -d
       - name: Gateway answers and reports no Gemini key
         run: |
-          for i in $(seq 1 60); do curl -fsS http://localhost:8080/healthz && break; sleep 2; done
-          curl -fsS http://localhost:8080/healthz | tee health.json
+          for i in $(seq 1 60); do curl -fsS http://localhost:8080/api/health && break; sleep 2; done
+          curl -fsS http://localhost:8080/api/health | tee health.json
           grep -q '"llm":false' health.json
       - name: Web shows the home screen on port 3000
         run: |

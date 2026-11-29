@@ -122,6 +122,7 @@ def _bearer(request: Request, room_id: str, role: str = "agent") -> None:
 
 
 @app.get("/healthz")
+@app.get("/api/health")  # Cloud Run's front end reserves paths ending in "z", so the browser uses this one
 async def healthz():
     """Liveness plus what this gateway can do, so the home screen can say "Gemini key not set" instead of failing.
     Booleans only: never a key or any config value."""

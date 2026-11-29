@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AlertCircle, CheckCircle2, FileText, Headset, Mic, PlayCircle, ShieldCheck, Sparkles } from "lucide-react";
 import { buildGatewayHttpUrl } from "@/lib/eventSource";
 
-/** What the gateway says it can do (GET /healthz). null fields = not known yet. */
+/** What the gateway says it can do (GET /api/health; /healthz is reserved on Cloud Run). null fields = not known yet. */
 interface Health {
   reachable: boolean | null;
   llm: boolean | null;
@@ -16,7 +16,7 @@ const UNKNOWN: Health = { reachable: null, llm: null, demoLogin: null };
 
 async function fetchHealth(gatewayUrl: string, signal: AbortSignal): Promise<Health> {
   try {
-    const res = await fetch(`${gatewayUrl}/healthz`, { signal, cache: "no-store" });
+    const res = await fetch(`${gatewayUrl}/api/health`, { signal, cache: "no-store" });
     if (!res.ok) return { reachable: false, llm: null, demoLogin: null };
     const h = (await res.json()) as { llm?: boolean; demo_login?: boolean };
     return { reachable: true, llm: Boolean(h.llm), demoLogin: Boolean(h.demo_login) };

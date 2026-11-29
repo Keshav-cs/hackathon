@@ -60,7 +60,7 @@ The repo starts from our earlier Real-Time Assist prototype (first commit, built
 
 - `docker-compose.yml` and `.dockerignore`: one-command start, no keys needed.
 - Home screen (`web/src/components/Home.tsx`) for the Healthcare access story, with a live "Gemini key not set" check against the gateway.
-- `GET /healthz` reports what works (`llm`, `phone`, `demo_login`), never a value (`gateway/main.py`, `tests/test_healthz.py`).
+- `GET /api/health` (and `/healthz`) reports what works (`llm`, `phone`, `demo_login`), never a value (`gateway/main.py`, `tests/test_healthz.py`).
 - **Voice ask**: the agent speaks a question to the knowledge base instead of typing; the call mic is muted while it listens, so the customer never hears it (`web/src/lib/voiceAsk.ts`, `floater/parts.tsx`, `AgentScreen.tsx`).
 - The recorded demo answers asks honestly instead of waiting forever.
 - CI that runs `docker compose up` on a clean machine and checks both ports (`.github/workflows/compose.yml`).

@@ -22,6 +22,7 @@ def _clean_env(monkeypatch):
 def _health(client):
     r = client.get("/healthz")
     assert r.status_code == 200
+    assert client.get("/api/health").json() == r.json()  # the browser's path (Cloud Run reserves /healthz)
     return r.json()
 
 
