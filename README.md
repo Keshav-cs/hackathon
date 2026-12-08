@@ -79,3 +79,7 @@ Cloud Run deploy: [docs/deploy.md](docs/deploy.md). Contracts between the gatewa
 ## Environment
 
 Every variable is listed in [.env.example](.env.example) with placeholder values. The app starts without a `.env`.
+
+## Licence
+
+Business Source License 1.1 (see [LICENSE](LICENSE)). You may read, run, modify and share this code for non-production use, such as evaluating it or judging this hackathon entry. Production use needs a commercial licence from NautAI. Each version converts to GPL v2.0 or later four years after its release. "Wiser" and "NautAI" are our names; the licence grants no right to use them.
